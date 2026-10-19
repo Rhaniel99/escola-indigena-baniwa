@@ -1,16 +1,14 @@
 ---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/features/home/Hero.astro';
+import LinhaDoTempo from '@/features/home/LinhaDoTempo.astro';
+import ConhecaEscola from '@/features/home/ConhecaEscola.astro';
+import Parceiros from '@/features/home/Parceiros.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <Hero />
+  <LinhaDoTempo />
+  <ConhecaEscola />
+  <Parceiros />
+</BaseLayout>

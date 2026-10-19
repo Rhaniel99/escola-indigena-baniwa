@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/logo-pamaali.png';
+import { menu } from '@/data/navegacao';
+
+// Marca o link da página atual (ignora a barra final: /galeria/ === /galeria)
+const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const ehAtual = (href: string) => href === atual;
+---
+
+<header
+  class="px-pagina flex flex-wrap items-end justify-between gap-x-10 gap-y-3 border-b border-terra/20 pt-[clamp(14px,2vw,26px)] pb-[clamp(12px,1.5vw,20px)]"
+>
+  <a href="/" class="flex min-w-0 items-center gap-[clamp(10px,1.4vw,18px)] no-underline">
+    <Image
+      src={logo}
+      alt="Pakadzeekarakakaroda Pamáali"
+      width={220}
+      class="h-[clamp(58px,7.5vw,104px)] w-auto shrink-0"
+      loading="eager"
+    />
+    <span class="flex flex-col gap-1 border-l border-terra/30 pl-[clamp(10px,1.4vw,18px)]">
+      <span class="font-serif text-[clamp(14px,1.2vw,17px)] leading-tight font-semibold text-mata">
+        Escola Indígena Baniwa<br />e Coripaco
+      </span>
+      <span class="text-[clamp(10px,0.8vw,11.5px)] tracking-[0.14em] text-terra uppercase">
+        Médio Rio Içana · AM
+      </span>
+    </span>
+  </a>
+
+  <!-- Menu desktop -->
+  <nav aria-label="Principal" class="hidden flex-wrap gap-x-[22px] gap-y-1 pb-1.5 text-[14.5px] nav:flex">
+    {
+      menu.map((item) => (
+        <a
+          href={item.href}
+          aria-current={ehAtual(item.href) ? 'page' : undefined}
+          class:list={[
+            'border-b-2 pb-[3px] no-underline',
+            ehAtual(item.href)
+              ? 'border-urucum font-semibold text-mata'
+              : 'border-transparent hover:border-urucum/60',
+          ]}
+        >
+          {item.rotulo}
+        </a>
+      ))
+    }
+  </nav>
+
+  <!-- Botão do menu mobile -->
+  <button
+    type="button"
+    id="botao-menu"
+    aria-label="Abrir menu"
+    aria-expanded="false"
+    aria-controls="menu-mobile"
+    class="flex size-12 shrink-0 cursor-pointer flex-col justify-center gap-[5px] self-center border border-terra/35 px-3 nav:hidden"
+  >
+    <span class="block h-0.5 bg-mata"></span>
+    <span class="block h-0.5 bg-mata"></span>
+    <span class="block h-0.5 bg-urucum"></span>
+  </button>
+
+  <!-- Menu mobile -->
+  <nav
+    id="menu-mobile"
+    aria-label="Principal"
+    class="mt-1.5 hidden basis-full flex-col border-t border-dashed border-terra/30 nav:hidden!"
+  >
+    {
+      menu.map((item) => (
+        <a
+          href={item.href}
+          aria-current={ehAtual(item.href) ? 'page' : undefined}
+          class:list={[
+            'border-b border-dashed border-terra/30 py-3.5 text-base no-underline',
+            ehAtual(item.href)
+              ? 'pl-3 font-semibold text-mata shadow-[inset_3px_0_0_var(--color-urucum)]'
+              : 'pl-[15px]',
+          ]}
+        >
+          {item.rotulo}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<script>
+  const botao = document.getElementById('botao-menu');
+  const menuMobile = document.getElementById('menu-mobile');
+
+  botao?.addEventListener('click', () => {
+    const aberto = botao.getAttribute('aria-expanded') === 'true';
+    botao.setAttribute('aria-expanded', String(!aberto));
+    botao.setAttribute('aria-label', aberto ? 'Abrir menu' : 'Fechar menu');
+    menuMobile?.classList.toggle('hidden', aberto);
+    menuMobile?.classList.toggle('flex', !aberto);
+  });
+</script>

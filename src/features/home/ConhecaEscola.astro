@@ -1,0 +1,76 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+
+const cardsMenores = [
+  {
+    titulo: 'O Dia a Dia',
+    texto: 'Rotina, atividades de campo, esporte e alimentação.',
+    href: '/dia-a-dia',
+    placeholder: 'foto da rotina — roçado, aula de campo ou refeição',
+  },
+  {
+    titulo: 'Projetos da Escola',
+    texto: 'Produção agrícola e iniciativas junto às comunidades.',
+    href: '/projetos',
+    placeholder: 'foto de projeto — produção agrícola / iniciativa comunitária',
+  },
+  {
+    titulo: 'Galeria',
+    texto: 'Imagens dos alunos, das turmas e da escola.',
+    href: '/galeria',
+    placeholder: 'foto dos alunos — retrato coletivo',
+  },
+];
+---
+
+<section class="px-pagina pt-2.5 pb-[clamp(53px,8vw,96px)]">
+  <TituloSecao class="mb-[30px]">Conheça a escola</TituloSecao>
+
+  <div class="flex flex-wrap gap-[26px]">
+    <!-- Card grande -->
+    <a href="/quem-somos" class="block min-w-0 flex-[2_1_460px] bg-palha-escura text-inherit no-underline hover:text-inherit group">
+      <div class="relative h-[clamp(186px,27.8vw,300px)] overflow-hidden">
+        <ImagemSlot placeholder="foto histórica — assembleia da OIBI ou construção da escola" />
+      </div>
+      <div class="px-[26px] pt-[22px] pb-[26px]">
+        <h3 class="mb-2 font-serif text-[clamp(20px,1.74vw,25px)] font-bold text-mata group-hover:text-terra">
+          Quem Somos
+        </h3>
+        <p class="max-w-[46ch] text-base leading-[1.7] text-tinta-suave">
+          A história da escola desde o movimento das comunidades Baniwa, a missão de formação para a
+          sustentabilidade e os parceiros que caminham com ela.
+        </p>
+      </div>
+    </a>
+
+    <!-- Card de texto (marrom) -->
+    <a
+      href="/proposta-pedagogica"
+      class="flex min-w-0 flex-[1_1_240px] flex-col justify-between bg-terra p-[26px] text-creme no-underline hover:text-creme hover:bg-[#4d2f1f]"
+    >
+      <h3 class="mb-5 font-serif text-[clamp(20px,1.74vw,25px)] font-bold">Proposta Pedagógica</h3>
+      <p class="text-[15.5px] leading-[1.7] text-creme-suave">
+        Núcleo comum e temas transversais: desenvolvimento sustentável, direitos e movimento
+        indígena — ensino na língua Baniwa articulado ao conhecimento ocidental.
+      </p>
+    </a>
+
+    <!-- Cards menores -->
+    {
+      cardsMenores.map((card) => (
+        <a href={card.href} class="group block min-w-0 flex-[1_1_240px] bg-palha-escura text-inherit no-underline hover:text-inherit">
+          <div class="relative h-[clamp(118px,17.6vw,190px)] overflow-hidden">
+            <ImagemSlot placeholder={card.placeholder} />
+          </div>
+          <div class="px-[22px] pt-5 pb-6">
+            <h3 class="mb-1.5 font-serif text-[22px] font-bold text-mata group-hover:text-terra">
+              {card.titulo}
+            </h3>
+            <p class="text-[15px] leading-[1.65] text-tinta-suave">{card.texto}</p>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</section>

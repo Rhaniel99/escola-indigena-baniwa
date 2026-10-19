@@ -1,0 +1,48 @@
+---
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+// Quando tiver a foto: coloque em src/assets/fotos/ e descomente
+// import fotoHero from '@/assets/fotos/hero-rio-icana.jpg';
+---
+
+<section id="inicio" class="relative">
+  <div class="relative h-[clamp(420px,78vh,820px)] w-full">
+    <ImagemSlot
+      placeholder="foto de destaque — alunos e escola no Médio Içana (paisagem, horizontal)"
+      alt="Alunos e escola às margens do Médio Rio Içana"
+      prioridade
+    />
+
+    <!-- Degradê verde para dar leitura ao texto sobre a foto -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgb(44_51_31/0.72)_0%,rgb(44_51_31/0)_58%),linear-gradient(100deg,rgb(44_51_31/0.82)_0%,rgb(44_51_31/0.5)_42%,rgb(44_51_31/0.05)_72%,rgb(44_51_31/0)_100%)]"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="absolute right-[clamp(20px,4vw,48px)] bottom-[clamp(28px,5vw,56px)] left-[clamp(20px,4vw,48px)] max-w-[620px]">
+      <p class="rotulo mb-3.5 text-creme-suave">
+        Alto Rio Negro · Médio Içana · São Gabriel da Cachoeira, AM
+      </p>
+      <h1 class="font-serif text-[clamp(34px,4.4vw,62px)] leading-[1.07] font-bold text-creme">
+        Aprender na língua Baniwa <span class="text-urucum-claro">e no mundo</span>
+      </h1>
+    </div>
+  </div>
+
+  <div class="px-pagina relative -mt-[34px] flex flex-wrap items-start gap-x-16 gap-y-2">
+    <div
+      class="max-w-[560px] bg-mata px-[clamp(22px,3vw,38px)] pt-[clamp(22px,3vw,30px)] pb-[clamp(24px,3vw,32px)] text-creme shadow-[0_18px_40px_rgb(44_51_31/0.18)]"
+    >
+      <p class="font-serif text-[21px] leading-[1.45] font-semibold text-pretty">
+        Uma escola criada pelas próprias comunidades Baniwa e Coripaco, para formar jovens que
+        cuidam do território, da língua e do futuro do rio Içana.
+      </p>
+    </div>
+    <div class="max-w-[380px] pt-[clamp(20px,calc((100vw-720px)*0.25),62px)]">
+      <p class="text-[16.5px] leading-[1.75] text-tinta-suave">
+        Ensino fundamental — anos finais — e ensino médio, em regime de alternância, com o
+        conhecimento tradicional e o conhecimento ocidental caminhando juntos.
+      </p>
+    </div>
+  </div>
+</section>

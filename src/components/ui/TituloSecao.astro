@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: classe } = Astro.props;
+---
+
+<!-- Título em caixa alta seguido de linha tracejada -->
+<div class:list={['flex items-baseline gap-[18px]', classe]}>
+  <h2 class="font-serif text-[15px] font-bold tracking-[0.16em] text-terra uppercase">
+    <slot />
+  </h2>
+  <span
+    class="h-px flex-1 bg-[repeating-linear-gradient(90deg,rgb(90_56_37/0.5)_0_4px,transparent_4px_10px)]"
+    aria-hidden="true"></span>
+</div>

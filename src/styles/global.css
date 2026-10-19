@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Fontes servidas pelo próprio site (sem depender do Google Fonts) */
+@import "@fontsource/bitter/600.css";
+@import "@fontsource/bitter/700.css";
+@import "@fontsource/nunito-sans/400.css";
+@import "@fontsource/nunito-sans/600.css";
+
+/*
+ * Tokens do design (Claude Design → Tailwind).
+ * Cada cor vira classe: bg-mata, text-urucum, border-terra...
+ */
+@theme {
+  /* Cores */
+  --color-palha: #e9dfc6;        /* fundo da página */
+  --color-palha-escura: #e1d4b4; /* fundo dos cards */
+  --color-mata: #3f4b2e;         /* verde principal */
+  --color-mata-escura: #2c331f;  /* sombras e degradês */
+  --color-terra: #5a3825;        /* marrom: links, títulos de seção */
+  --color-urucum: #c98b3b;       /* ocre: destaques e detalhes */
+  --color-urucum-claro: #e0b36a; /* destaque sobre fundo escuro */
+  --color-creme: #f1e8d2;        /* texto sobre fundo escuro */
+  --color-creme-suave: #e6d9be;
+  --color-areia: #dbcfae;
+  --color-tinta: #3a3227;        /* texto base */
+  --color-tinta-suave: #4a4132;  /* parágrafos */
+  --color-tinta-apagada: #6a5b45;/* rodapé, legendas */
+
+  /* Tipografia */
+  --font-serif: "Bitter", Georgia, serif;
+  --font-sans: "Nunito Sans", system-ui, sans-serif;
+
+  /* Breakpoint do menu: abaixo de 900px vira menu mobile (classe nav:) */
+  --breakpoint-nav: 56.25rem;
+}
+
+@layer base {
+  body {
+    @apply bg-palha font-sans text-tinta antialiased;
+    /* textura pontilhada de fundo */
+    background-image:
+      radial-gradient(rgb(90 56 37 / 0.05) 1px, transparent 1px),
+      radial-gradient(rgb(63 75 46 / 0.04) 1px, transparent 1px);
+    background-size: 7px 7px, 11px 11px;
+    background-position: 0 0, 3px 4px;
+    overflow-x: hidden;
+  }
+
+  a {
+    @apply text-terra transition-colors hover:text-urucum;
+  }
+
+  ::selection {
+    @apply bg-urucum text-mata-escura;
+  }
+
+  h1, h2, h3 {
+    text-wrap: pretty;
+  }
+}
+
+/* Espaçamento lateral padrão das seções */
+@utility px-pagina {
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+/* Rótulo em caixa alta com espaçamento (ex.: "Parceiros históricos") */
+@utility rotulo {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
