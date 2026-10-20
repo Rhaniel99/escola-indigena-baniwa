@@ -1,6 +1,8 @@
 ---
 import TituloSecao from '@/components/ui/TituloSecao.astro';
 import { linhaDoTempo } from '@/data/linha-do-tempo';
+
+const marcos = linhaDoTempo.filter((marco) => marco.resumo);
 ---
 
 <section class="px-pagina pt-[clamp(47px,8vw,86px)] pb-[clamp(43px,8vw,78px)]">
@@ -8,14 +10,17 @@ import { linhaDoTempo } from '@/data/linha-do-tempo';
 
   <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] gap-[34px]">
     {
-      linhaDoTempo.map((marco) => (
+      marcos.map((marco) => (
         <li class:list={['border-t-3 pt-4', marco.destaque ? 'border-terra' : 'border-urucum']}>
           <p class="mb-1.5 font-serif text-[clamp(27px,2.36vw,34px)] font-bold text-mata">
             {marco.ano}
           </p>
-          <p class="text-[15.5px] leading-[1.6] text-tinta-suave">{marco.texto}</p>
+          <p class="text-[15.5px] leading-[1.6] text-tinta-suave">{marco.resumo}</p>
         </li>
       ))
     }
   </ol>
+  <a href="/quem-somos#historia" class="mt-8 inline-block text-[15px] font-semibold">
+    Conheça a história completa →
+  </a>
 </section>

@@ -1,25 +1,44 @@
 ---
 import TituloSecao from '@/components/ui/TituloSecao.astro';
 import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+import fotoPredios from '@/assets/fotos/predios-da-escola.jpg';
+import fotoCana from '@/assets/fotos/cana-de-acucar.jpg';
+import fotoPesquisa from '@/assets/fotos/pesquisa-lixo-medio-icana.jpg';
+import fotoTurma from '@/assets/fotos/turma-manejo-recursos.jpg';
+
+// Largura aproximada de cada card, para o navegador baixar o tamanho certo da foto.
+// A Galeria quebra para a linha de baixo e ocupa a largura toda até telas bem largas.
+const tamanhoCard = '(min-width: 600px) 34vw, 100vw';
+const tamanhoLinhaInteira = '(min-width: 1600px) 25vw, 100vw';
 
 const cardsMenores = [
   {
     titulo: 'O Dia a Dia',
     texto: 'Rotina, atividades de campo, esporte e alimentação.',
     href: '/dia-a-dia',
-    placeholder: 'foto da rotina — roçado, aula de campo ou refeição',
+    placeholder: 'foto da rotina: roçado, aula de campo ou refeição',
+    foto: fotoCana,
+    alt: 'Alunos carregam uma bacia cheia de pedaços de cana-de-açúcar no pátio da escola',
+    posicao: 'center 70%',
   },
   {
     titulo: 'Projetos da Escola',
     texto: 'Produção agrícola e iniciativas junto às comunidades.',
     href: '/projetos',
-    placeholder: 'foto de projeto — produção agrícola / iniciativa comunitária',
+    placeholder: 'foto de projeto: produção agrícola ou iniciativa comunitária',
+    foto: fotoPesquisa,
+    alt: 'Alunos seguram cartazes da pesquisa sobre o lixo no Médio Içana, escritos em português e em Baniwa',
+    posicao: 'center 30%',
   },
   {
     titulo: 'Galeria',
     texto: 'Imagens dos alunos, das turmas e da escola.',
     href: '/galeria',
-    placeholder: 'foto dos alunos — retrato coletivo',
+    placeholder: 'foto dos alunos: retrato coletivo',
+    foto: fotoTurma,
+    alt: 'Turma do curso de manejo dos recursos naturais reunida na sala de aula',
+    posicao: 'center 45%',
+    sizes: tamanhoLinhaInteira,
   },
 ];
 ---
@@ -31,7 +50,12 @@ const cardsMenores = [
     <!-- Card grande -->
     <a href="/quem-somos" class="block min-w-0 flex-[2_1_460px] bg-palha-escura text-inherit no-underline hover:text-inherit group">
       <div class="relative h-[clamp(186px,27.8vw,300px)] overflow-hidden">
-        <ImagemSlot placeholder="foto histórica — assembleia da OIBI ou construção da escola" />
+        <ImagemSlot
+          src={fotoPredios}
+          alt="Casas da escola, pintadas de azul e verde, no pátio de areia branca diante da floresta"
+          sizes="(min-width: 900px) 50vw, 100vw"
+          placeholder="foto da escola"
+        />
       </div>
       <div class="px-[26px] pt-[22px] pb-[26px]">
         <h3 class="mb-2 font-serif text-[clamp(20px,1.74vw,25px)] font-bold text-mata group-hover:text-terra">
@@ -46,13 +70,13 @@ const cardsMenores = [
 
     <!-- Card de texto (marrom) -->
     <a
-      href="/proposta-pedagogica"
+      href="/quem-somos#proposta"
       class="flex min-w-0 flex-[1_1_240px] flex-col justify-between bg-terra p-[26px] text-creme no-underline hover:text-creme hover:bg-[#4d2f1f]"
     >
       <h3 class="mb-5 font-serif text-[clamp(20px,1.74vw,25px)] font-bold">Proposta Pedagógica</h3>
       <p class="text-[15.5px] leading-[1.7] text-creme-suave">
-        Núcleo comum e temas transversais: desenvolvimento sustentável, direitos e movimento
-        indígena — ensino na língua Baniwa articulado ao conhecimento ocidental.
+        Ensino na língua Baniwa articulado ao conhecimento ocidental, com temas transversais como
+        desenvolvimento sustentável, direitos e movimento indígena.
       </p>
     </a>
 
@@ -61,7 +85,13 @@ const cardsMenores = [
       cardsMenores.map((card) => (
         <a href={card.href} class="group block min-w-0 flex-[1_1_240px] bg-palha-escura text-inherit no-underline hover:text-inherit">
           <div class="relative h-[clamp(118px,17.6vw,190px)] overflow-hidden">
-            <ImagemSlot placeholder={card.placeholder} />
+            <ImagemSlot
+              src={card.foto}
+              alt={card.alt}
+              posicao={card.posicao}
+              sizes={card.sizes ?? tamanhoCard}
+              placeholder={card.placeholder}
+            />
           </div>
           <div class="px-[22px] pt-5 pb-6">
             <h3 class="mb-1.5 font-serif text-[22px] font-bold text-mata group-hover:text-terra">

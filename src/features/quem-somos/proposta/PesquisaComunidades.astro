@@ -1,0 +1,45 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+import fotoPesquisa from '@/assets/fotos/pesquisa-lixo-medio-icana.jpg';
+---
+
+<div class="px-pagina pt-2.5 pb-[clamp(55px,8vw,100px)]">
+  <TituloSecao class="mb-10">Pesquisa nas comunidades</TituloSecao>
+
+  <div class="flex flex-wrap items-start gap-[26px]">
+    <figure class="min-w-0 flex-[2_1_460px]">
+      <div class="relative h-[clamp(248px,37vw,400px)]">
+        <ImagemSlot
+          src={fotoPesquisa}
+          alt="Alunos seguram cartazes da pesquisa sobre o lixo no Médio Içana, escritos em português e em Baniwa"
+          posicao="center 35%"
+          sizes="(min-width: 900px) 60vw, 100vw"
+          placeholder="foto de pesquisa"
+        />
+      </div>
+      <figcaption class="mt-2.5 text-[13.5px] text-tinta-apagada">
+        Alunos apresentam a pesquisa sobre os principais tipos de lixo no Médio Içana, em português e em
+        Baniwa.
+      </figcaption>
+    </figure>
+
+    <div class="mt-[clamp(16px,calc((100vw-720px)*0.25),48px)] flex min-w-0 flex-[1_1_240px] flex-col gap-[26px]">
+      <div class="bg-terra p-7 text-creme">
+        <p class="mb-3 text-[12.5px] font-semibold tracking-[0.14em] text-urucum-claro uppercase">Mão dupla</p>
+        <p class="font-serif text-xl leading-[1.45] font-semibold text-pretty">
+          A escola não só ensina a comunidade. A comunidade também ensina a escola.
+        </p>
+      </div>
+      <p class="text-base leading-[1.75] text-tinta-suave">
+        Os próprios alunos fazem pesquisas nas comunidades, muitas vezes nos intervalos entre as etapas.
+        Levam para casa o que aprenderam na escola e trazem para a sala de aula o conhecimento das
+        famílias e dos mais velhos. As pesquisas são feitas na própria língua, que guarda o sentido real
+        das histórias, e os resultados voltam para as comunidades.
+      </p>
+      <div class="relative h-[clamp(112px,16.7vw,180px)]">
+        <ImagemSlot placeholder="foto: caderno de pesquisa ou apresentação dos resultados em sala" />
+      </div>
+    </div>
+  </div>
+</div>

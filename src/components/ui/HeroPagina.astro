@@ -1,0 +1,79 @@
+---
+import type { ImageMetadata } from 'astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+
+interface Props {
+  /** Linha em caixa alta acima do título */
+  rotulo: string;
+  titulo: string;
+  /** Parte final do título, em ocre */
+  destaque?: string;
+  /** Frase em destaque no bloco colorido que "sobe" sobre a foto */
+  citacao: string;
+  /** Parágrafo ao lado do bloco */
+  texto: string;
+  foto?: ImageMetadata;
+  /** Parte da foto que fica visível (CSS object-position) */
+  posicao?: string;
+  alt?: string;
+  placeholder: string;
+  /** Cor do bloco da citação */
+  cor?: 'mata' | 'terra';
+  /** 'alta' na home, 'media' nas páginas internas */
+  altura?: 'alta' | 'media';
+}
+
+const {
+  rotulo,
+  titulo,
+  destaque,
+  citacao,
+  texto,
+  foto,
+  posicao,
+  alt,
+  placeholder,
+  cor = 'mata',
+  altura = 'media',
+} = Astro.props;
+---
+
+<section class="relative">
+  <div
+    class:list={[
+      'relative w-full',
+      altura === 'alta' ? 'h-[clamp(420px,78vh,820px)]' : 'h-[clamp(360px,62vh,680px)]',
+    ]}
+  >
+    <ImagemSlot src={foto} alt={alt} placeholder={placeholder} posicao={posicao} prioridade />
+
+    <!-- Degradê verde para dar leitura ao texto sobre a foto -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgb(44_51_31/0.72)_0%,rgb(44_51_31/0)_58%),linear-gradient(100deg,rgb(44_51_31/0.84)_0%,rgb(44_51_31/0.52)_44%,rgb(44_51_31/0.05)_74%,rgb(44_51_31/0)_100%)]"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="absolute right-[clamp(20px,4vw,48px)] bottom-[clamp(28px,5vw,56px)] left-[clamp(20px,4vw,48px)] max-w-[660px]">
+      <p class="rotulo mb-3.5 text-creme-suave">{rotulo}</p>
+      <h1 class="font-serif text-[clamp(34px,4.4vw,62px)] leading-[1.07] font-bold text-creme">
+        {titulo}{destaque && ' '}
+        {destaque && <span class="text-urucum-claro">{destaque}</span>}
+      </h1>
+    </div>
+  </div>
+
+  <div class="px-pagina relative -mt-[34px] flex flex-wrap items-start gap-x-16 gap-y-2">
+    <div
+      class:list={[
+        'max-w-[560px] px-[clamp(22px,3vw,38px)] pt-[clamp(22px,3vw,30px)] pb-[clamp(24px,3vw,32px)] text-creme shadow-[0_18px_40px_rgb(44_51_31/0.18)]',
+        cor === 'mata' ? 'bg-mata' : 'bg-terra',
+      ]}
+    >
+      <p class="font-serif text-[21px] leading-[1.45] font-semibold text-pretty">{citacao}</p>
+    </div>
+    <div class="max-w-[390px] pt-[clamp(20px,calc((100vw-720px)*0.25),62px)]">
+      <p class="text-[16.5px] leading-[1.75] text-tinta-suave">{texto}</p>
+    </div>
+  </div>
+</section>

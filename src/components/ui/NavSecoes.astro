@@ -1,0 +1,62 @@
+---
+export interface Secao {
+  id: string;
+  rotulo: string;
+}
+
+interface Props {
+  secoes: Secao[];
+}
+
+const { secoes } = Astro.props;
+---
+
+<!-- Menu interno da página: fica preso no topo ao rolar e marca a seção visível -->
+<nav
+  aria-label="Nesta página"
+  class="nav-secoes sticky top-0 z-20 border-b border-terra/20 bg-palha/95 backdrop-blur-sm"
+>
+  <ul class="px-pagina flex gap-x-7 overflow-x-auto text-[14.5px] whitespace-nowrap [scrollbar-width:none]">
+    {
+      secoes.map((secao) => (
+        <li>
+          <a
+            href={`#${secao.id}`}
+            data-secao={secao.id}
+            class="block border-b-2 border-transparent py-3.5 transition-[color,border-color] duration-300 text-terra no-underline hover:border-urucum/60 data-[ativo]:border-urucum data-[ativo]:font-semibold data-[ativo]:text-mata"
+          >
+            {secao.rotulo}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.nav-secoes a[data-secao]');
+  const secoes = [...links]
+    .map((link) => document.getElementById(link.dataset.secao!))
+    .filter((el): el is HTMLElement => el !== null);
+
+  const marcar = (id: string) => {
+    links.forEach((link) => {
+      const ativo = link.dataset.secao === id;
+      link.toggleAttribute('data-ativo', ativo);
+      if (ativo) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  // Considera "ativa" a seção que cruza a faixa logo abaixo do menu
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) marcar(entrada.target.id);
+      });
+    },
+    { rootMargin: '-20% 0px -70% 0px' },
+  );
+
+  secoes.forEach((secao) => observador.observe(secao));
+</script>

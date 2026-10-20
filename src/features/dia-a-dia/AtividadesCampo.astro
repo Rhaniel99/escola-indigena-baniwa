@@ -1,0 +1,66 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+---
+
+<section class="px-pagina pt-[clamp(53px,8vw,96px)] pb-[clamp(55px,8vw,100px)]">
+  <TituloSecao class="mb-4">Atividades de campo</TituloSecao>
+  <p class="mb-10 max-w-[60ch] text-[16.5px] leading-[1.75] text-tinta-suave">
+    Fora da sala, o aprendizado continua com as mãos, junto aos mais velhos, que ensinam os saberes da
+    agricultura, das plantas e dos animais, e ligado à{' '}
+    <a href="/quem-somos#proposta" class="border-b border-urucum no-underline">pesquisa nas comunidades</a>{' '}
+    que os alunos fazem ao longo do ano.
+  </p>
+
+  <!-- 2 linhas em zigue-zague no desktop: largo + estreito, estreito + largo -->
+  <div class="grid items-start gap-[26px] sm:grid-cols-2 lg:grid-cols-3">
+    <article class="min-w-0 bg-palha-escura sm:col-span-2">
+      <div class="relative h-[clamp(186px,27.8vw,300px)]">
+        <ImagemSlot placeholder="foto: alunos trabalhando no roçado da escola" />
+      </div>
+      <div class="px-[26px] pt-[22px] pb-[26px]">
+        <h3 class="mb-2 font-serif text-[clamp(20px,1.74vw,25px)] font-bold text-mata">Roçado e farinha</h3>
+        <p class="max-w-[48ch] text-base leading-[1.7] text-tinta-suave">
+          Abrir o roçado, plantar e colher mandioca e pimenta, e transformar a colheita em farinha e
+          beiju, seguindo o calendário tradicional da agricultura Baniwa.
+        </p>
+      </div>
+    </article>
+
+    <article class="min-w-0 bg-terra text-creme lg:mt-16">
+      <div class="relative h-[clamp(136px,20.4vw,220px)]">
+        <ImagemSlot placeholder="foto: cestaria de arumã (mãos trançando)" />
+      </div>
+      <div class="px-[22px] pt-5 pb-6">
+        <h3 class="mb-1.5 font-serif text-[22px] font-bold">Cestaria</h3>
+        <p class="text-[15px] leading-[1.65] text-creme-suave">
+          O trançado de arumã, saber Baniwa passado pelos mais velhos.
+        </p>
+      </div>
+    </article>
+
+    <article class="min-w-0 bg-mata text-creme">
+      <div class="relative h-[clamp(136px,20.4vw,220px)]">
+        <ImagemSlot placeholder="foto: pesca no rio ou coleta na floresta" />
+      </div>
+      <div class="px-[22px] pt-5 pb-6">
+        <h3 class="mb-1.5 font-serif text-[22px] font-bold">Pesca e floresta</h3>
+        <p class="text-[15px] leading-[1.65] text-areia">
+          Pescar no rio e coletar na floresta os produtos importantes para a comunidade.
+        </p>
+      </div>
+    </article>
+
+    <article class="min-w-0 bg-palha-escura lg:col-span-2 lg:mt-10">
+      <div class="relative h-[clamp(136px,20.4vw,220px)]">
+        <ImagemSlot placeholder="foto: futebol ou atividade física no campo da escola" />
+      </div>
+      <div class="px-[22px] pt-5 pb-6">
+        <h3 class="mb-1.5 font-serif text-[22px] font-bold text-mata">Esporte</h3>
+        <p class="text-[15px] leading-[1.65] text-tinta-suave">
+          Futebol, natação no rio e outras atividades físicas fazem parte da rotina.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/ui/HeroPagina.astro';
+import NavSecoes from '@/components/ui/NavSecoes.astro';
+import Historia from '@/features/quem-somos/Historia.astro';
+import Missao from '@/features/quem-somos/Missao.astro';
+import Proposta from '@/features/quem-somos/Proposta.astro';
+import ParceirosHistoricos from '@/features/quem-somos/ParceirosHistoricos.astro';
+import ChamadaProjetos from '@/components/ui/ChamadaProjetos.astro';
+import fotoPredios from '@/assets/fotos/predios-da-escola.jpg';
+
+const secoes = [
+  { id: 'historia', rotulo: 'História' },
+  { id: 'missao', rotulo: 'Missão' },
+  { id: 'proposta', rotulo: 'Proposta Pedagógica' },
+  { id: 'parceiros', rotulo: 'Parceiros' },
+];
+---
+
+<BaseLayout
+  titulo="Quem Somos"
+  descricao="A história da Escola Pamáali, sua missão, a proposta pedagógica intercultural na língua Baniwa e os parceiros que caminham com ela."
+>
+  <HeroPagina
+    cor="terra"
+    rotulo="Quem somos · Uma escola das comunidades"
+    titulo="Nascida do movimento,"
+    destaque="feita no território"
+    citacao="Uma escola pensada para que os jovens do Içana estudem sem precisar sair de casa e voltem o estudo para as suas comunidades."
+    texto="A Pamáali não foi trazida de fora. Por muito tempo, as escolas do Içana ensinavam longe da realidade das comunidades, com professores que não falavam a língua. A Pamáali nasceu de anos de assembleias conduzidas pelos próprios Baniwa e Coripaco para mudar isso."
+    foto={fotoPredios}
+    posicao="center 60%"
+    placeholder="foto da escola"
+    alt="Casas da escola, pintadas de azul e verde, no pátio de areia branca diante da floresta"
+  />
+  <div class="h-[clamp(40px,6vw,72px)]"></div>
+  <NavSecoes secoes={secoes} />
+  <Historia />
+  <Missao />
+  <Proposta />
+  <ParceirosHistoricos />
+  <ChamadaProjetos />
+</BaseLayout>

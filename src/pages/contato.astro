@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CabecalhoPagina from '@/components/ui/CabecalhoPagina.astro';
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import CanaisContato from '@/features/contato/CanaisContato.astro';
+import FormularioContato from '@/features/contato/FormularioContato.astro';
+import ApoieEscola from '@/features/contato/ApoieEscola.astro';
+---
+
+<BaseLayout
+  titulo="Contato"
+  descricao="Fale com a Escola Pamáali: e-mail, telefone, formulário de contato e como apoiar a escola no Médio Rio Içana."
+>
+  <CabecalhoPagina
+    rotulo="Contato · Fale com a escola"
+    titulo="A conversa começa"
+    destaque="por aqui"
+    texto="A escola fica longe da cidade e a comunicação às vezes demora. Escreva com calma: a resposta pode levar alguns dias, mas chega."
+  />
+
+  <section class="px-pagina pt-[clamp(40px,8vw,64px)] pb-[clamp(53px,8vw,96px)]">
+    <TituloSecao class="mb-10">Onde encontrar a Pamáali</TituloSecao>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-start gap-x-16 gap-y-12">
+      <CanaisContato />
+      <div class="mt-[clamp(0px,calc((100vw-720px)*0.25),24px)]">
+        <FormularioContato />
+      </div>
+    </div>
+  </section>
+
+  <ApoieEscola />
+</BaseLayout>

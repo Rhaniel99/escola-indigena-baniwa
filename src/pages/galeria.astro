@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CabecalhoPagina from '@/components/ui/CabecalhoPagina.astro';
+import GaleriaFotos from '@/features/galeria/GaleriaFotos.astro';
+import Parceiros from '@/features/home/Parceiros.astro';
+import fotoCapa from '@/assets/fotos/turma-manejo-recursos.jpg';
+---
+
+<BaseLayout
+  titulo="Galeria"
+  descricao="Fotos da Escola Pamáali: alunos e turmas, a vida na escola e o território no Médio Rio Içana."
+  imagem={fotoCapa}
+>
+  <CabecalhoPagina
+    rotulo="Galeria · Pamáali em imagens"
+    titulo="A escola vista"
+    destaque="de perto"
+    texto="Os alunos, as turmas, o trabalho coletivo e a floresta onde a escola vive. Clique em uma foto para ampliar."
+  />
+  <GaleriaFotos />
+  <Parceiros />
+</BaseLayout>

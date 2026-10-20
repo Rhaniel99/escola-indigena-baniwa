@@ -1,0 +1,47 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+
+const grupos = [
+  {
+    titulo: 'Para viver',
+    itens: ['Dormitórios masculinos e femininos', 'Refeitório e cozinha', 'Casa de farinha'],
+  },
+  {
+    titulo: 'Para estudar',
+    itens: ['Salas de aula', 'Biblioteca', 'Telecentro com internet via satélite'],
+  },
+  {
+    titulo: 'Para pesquisar',
+    itens: [
+      'Trilhas de estudo na floresta',
+      'Herbário vivo e viveiro de mudas',
+      'Áreas de manejo agroflorestal',
+      'Criação de peixes nativos',
+      'Coleção didática de biodiversidade',
+    ],
+  },
+];
+---
+
+<section class="px-pagina border-t border-terra/20 pt-[clamp(53px,8vw,96px)] pb-[clamp(55px,8vw,100px)]">
+  <TituloSecao class="mb-4">Os espaços da escola</TituloSecao>
+  <p class="mb-10 max-w-[60ch] text-[16.5px] leading-[1.75] text-tinta-suave">
+    A Pamáali é um conjunto de casas no meio da floresta, às margens do Içana. Boa parte da formação
+    está voltada ao manejo ambiental, e por isso a escola tem também espaços de pesquisa ao ar livre.
+  </p>
+
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-[34px] gap-y-10">
+    {
+      grupos.map((grupo, i) => (
+        <div class:list={['border-t-3 pt-4', i === grupos.length - 1 ? 'border-terra' : 'border-urucum']}>
+          <h3 class="mb-4 font-serif text-[22px] font-bold text-mata">{grupo.titulo}</h3>
+          <ul class="flex flex-col">
+            {grupo.itens.map((item) => (
+              <li class="border-b border-dashed border-terra/30 py-2.5 text-[15.5px] text-tinta-suave">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

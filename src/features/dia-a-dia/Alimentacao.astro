@@ -1,0 +1,39 @@
+---
+import FaixaVerde from '@/components/ui/FaixaVerde.astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+import fotoCana from '@/assets/fotos/cana-de-acucar.jpg';
+
+const alimentos = ['Peixe', 'Farinha', 'Beiju', 'Mandioca', 'Pimenta', 'Frutas'];
+---
+
+<FaixaVerde>
+  <div class="flex flex-wrap items-center gap-x-14 gap-y-10">
+    <div class="relative h-[clamp(260px,38.9vw,420px)] min-w-0 flex-[1_1_340px]">
+      <ImagemSlot
+        src={fotoCana}
+        alt="Alunos carregam uma bacia cheia de pedaços de cana-de-açúcar no pátio da escola"
+        posicao="center 70%"
+        sizes="(min-width: 900px) 50vw, 100vw"
+        placeholder="foto: refeição coletiva ou alimentos da roça"
+      />
+    </div>
+    <div class="max-w-[520px] min-w-0 flex-[1_1_340px]">
+      <p class="rotulo mb-[18px] text-urucum">Alimentação</p>
+      <h2 class="mb-[22px] font-serif text-[clamp(28px,3.2vw,42px)] leading-[1.18] font-bold">
+        Da roça e do rio para a mesa
+      </h2>
+      <p class="mb-[26px] text-[16.5px] leading-[1.75] text-areia">
+        Boa parte do que se come na escola passa pelas mãos dos próprios alunos: a pesca, o roçado, a
+        colheita da mandioca e a farinha feita na casa de farinha da escola. Cozinhar e comer juntos
+        também faz parte do aprendizado.
+      </p>
+      <ul class="flex flex-wrap gap-x-[26px] gap-y-2.5">
+        {
+          alimentos.map((a) => (
+            <li class="border-b-2 border-urucum pb-[3px] font-serif text-[19px] font-semibold">{a}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</FaixaVerde>

@@ -1,0 +1,39 @@
+---
+import FaixaVerde from '@/components/ui/FaixaVerde.astro';
+
+const pilares = [
+  {
+    titulo: 'Língua e conhecimento',
+    texto: 'Ensinar na língua Baniwa, articulando o saber tradicional ao conhecimento ocidental.',
+  },
+  {
+    titulo: 'Território',
+    texto: 'Preparar os jovens para o manejo sustentável da floresta, dos rios e da produção.',
+  },
+  {
+    titulo: 'Comunidade',
+    texto: 'Fortalecer o movimento indígena e a participação nas decisões coletivas.',
+  },
+];
+---
+
+<FaixaVerde id="missao">
+  <div class="flex flex-wrap items-start gap-x-[72px] gap-y-10">
+    <div class="max-w-[760px] min-w-0 flex-[2_1_460px]">
+      <p class="rotulo mb-[18px] text-urucum">Nossa missão</p>
+      <h2 class="font-serif text-[clamp(28px,3.2vw,44px)] leading-[1.18] font-bold">
+        Formar jovens Baniwa e Coripaco protagonistas da sustentabilidade e do próprio território.
+      </h2>
+    </div>
+    <ul class="flex min-w-0 flex-[1_1_280px] flex-col gap-[22px] pt-2">
+      {
+        pilares.map((pilar) => (
+          <li class="border-l-2 border-urucum pl-[18px]">
+            <p class="mb-1 font-serif text-lg font-semibold">{pilar.titulo}</p>
+            <p class="text-[15.5px] leading-[1.65] text-areia">{pilar.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</FaixaVerde>

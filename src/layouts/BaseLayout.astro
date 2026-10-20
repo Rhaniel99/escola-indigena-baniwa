@@ -1,5 +1,7 @@
 ---
 import '@/styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import { site } from '@/data/site';
@@ -8,11 +10,21 @@ interface Props {
   /** Título da página. Na home, deixe vazio para usar só o nome da escola. */
   titulo?: string;
   descricao?: string;
+  /** Foto que aparece ao compartilhar o link (WhatsApp, Facebook...) */
+  imagem?: ImageMetadata;
+  /** 'article' para posts de projetos */
+  tipo?: 'website' | 'article';
 }
 
-const { titulo, descricao = site.descricao } = Astro.props;
+const { titulo, descricao = site.descricao, imagem, tipo = 'website' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · ${site.nomeCurto}` : site.nome;
 const urlCanonica = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+
+// A prévia precisa de um endereço completo, então só funciona quando `site` está no astro.config
+const imagemPrevia =
+  imagem && Astro.site
+    ? new URL((await getImage({ src: imagem, width: 1200, format: 'jpg' })).src, Astro.site)
+    : undefined;
 ---
 
 <!doctype html>
@@ -26,11 +38,14 @@ const urlCanonica = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undef
     {urlCanonica && <link rel="canonical" href={urlCanonica} />}
 
     <!-- Prévia ao compartilhar (WhatsApp, Facebook...) -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={site.nome} />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
+    {urlCanonica && <meta property="og:url" content={urlCanonica} />}
+    {imagemPrevia && <meta property="og:image" content={imagemPrevia} />}
+    {imagemPrevia && <meta name="twitter:card" content="summary_large_image" />}
   </head>
   <body>
     <Header />

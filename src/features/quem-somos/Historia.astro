@@ -1,0 +1,38 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+import { linhaDoTempo } from '@/data/linha-do-tempo';
+---
+
+<section id="historia" class="px-pagina scroll-mt-12 pt-[clamp(53px,8vw,96px)] pb-[clamp(46px,8vw,84px)]">
+  <TituloSecao class="mb-10">Do movimento à escola</TituloSecao>
+
+  <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,210px),1fr))] gap-x-[34px] gap-y-10">
+    {
+      linhaDoTempo.map((marco) => (
+        <li class:list={['border-t-3 pt-4', marco.destaque ? 'border-terra' : 'border-urucum']}>
+          <p class="mb-1 font-serif text-[clamp(27px,2.36vw,34px)] font-bold text-mata">{marco.ano}</p>
+          <p class="mb-2.5 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">
+            {marco.rotulo}
+          </p>
+          <p class="text-[15.5px] leading-[1.65] text-tinta-suave">{marco.texto}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="mt-[clamp(40px,5vw,64px)] flex flex-wrap items-end gap-[26px]">
+    <figure class="min-w-0 flex-[2_1_460px]">
+      <div class="relative h-[clamp(198px,29.6vw,320px)]">
+        <ImagemSlot placeholder="foto histórica: construção da escola ou primeiros prédios (anos 2000)" />
+      </div>
+      <figcaption class="mt-2.5 text-[13.5px] text-tinta-apagada">Legenda da foto: local e ano</figcaption>
+    </figure>
+    <figure class="min-w-0 flex-[1_1_260px]">
+      <div class="relative h-[clamp(143px,21.3vw,230px)]">
+        <ImagemSlot placeholder="foto histórica: primeira turma ou formatura" />
+      </div>
+      <figcaption class="mt-2.5 text-[13.5px] text-tinta-apagada">Legenda da foto: local e ano</figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+
+const tradicional = [
+  { titulo: 'História de origem', texto: 'As narrativas que explicam o surgimento do povo e do mundo.' },
+  { titulo: 'Medicina tradicional', texto: 'Plantas, práticas e cuidados transmitidos entre gerações.' },
+  {
+    titulo: 'Geografia e manejo do território',
+    texto: 'Os rios, as terras de roça, os ciclos da floresta e como cuidar deles.',
+  },
+];
+
+const ocidental = [
+  {
+    titulo: 'Disciplinas convencionais',
+    texto: 'Português, matemática, ciências, história e as demais áreas do núcleo comum.',
+  },
+  {
+    titulo: 'Sempre em relação',
+    texto: 'Cada conteúdo é relacionado e comparado ao conhecimento tradicional. Nada é ensinado isolado dele.',
+  },
+];
+---
+
+<div class="px-pagina pt-[clamp(53px,8vw,96px)] pb-[clamp(50px,8vw,90px)]">
+  <TituloSecao class="mb-10">Os dois eixos do currículo</TituloSecao>
+
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-start gap-[26px]">
+    <div class="bg-terra p-[clamp(22px,3vw,36px)] text-creme">
+      <p class="mb-3 text-[12.5px] font-semibold tracking-[0.14em] text-urucum-claro uppercase">
+        Na língua Baniwa
+      </p>
+      <h3 class="mb-[26px] font-serif text-[clamp(26px,2.6vw,34px)] leading-[1.15] font-bold">
+        Conhecimento tradicional Baniwa
+      </h3>
+      <ul class="flex flex-col gap-5">
+        {
+          tradicional.map((item) => (
+            <li class="border-l-2 border-urucum pl-[18px]">
+              <p class="mb-1 font-serif text-lg font-semibold">{item.titulo}</p>
+              <p class="text-[15.5px] leading-[1.65] text-creme-suave">{item.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="mt-[clamp(16px,calc((100vw-720px)*0.25),56px)] bg-palha-escura p-[clamp(22px,3vw,36px)]">
+      <p class="mb-3 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">Núcleo comum</p>
+      <h3 class="mb-[26px] font-serif text-[clamp(26px,2.6vw,34px)] leading-[1.15] font-bold text-mata">
+        Conhecimento ocidental
+      </h3>
+      <ul class="flex flex-col gap-5">
+        {
+          ocidental.map((item) => (
+            <li class="border-l-2 border-terra pl-[18px]">
+              <p class="mb-1 font-serif text-lg font-semibold text-mata">{item.titulo}</p>
+              <p class="text-[15.5px] leading-[1.65] text-tinta-suave">{item.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+---
+import { site } from '@/data/site';
+
+const { email, formulario } = site.contato;
+const campo =
+  'min-h-12 w-full border-0 border-b-2 border-terra/35 bg-[#efe6d0] px-3.5 py-3.5 text-base text-tinta outline-none transition-colors placeholder:text-tinta-apagada/70 focus:border-urucum';
+const rotulo = 'text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase';
+---
+
+<div class="bg-palha-escura px-[clamp(20px,3vw,34px)] pt-[clamp(22px,3vw,34px)] pb-[clamp(24px,3vw,36px)]">
+  <form
+    id="form-contato"
+    data-destino={formulario}
+    data-email={email}
+    action={formulario || `mailto:${email}`}
+    method="post"
+    class="flex flex-col gap-5"
+  >
+    <h3 class="font-serif text-[clamp(20px,1.74vw,25px)] font-bold text-mata">Envie uma mensagem</h3>
+
+    <label class="flex flex-col gap-[7px]">
+      <span class={rotulo}>Nome</span>
+      <input type="text" name="nome" required autocomplete="name" placeholder="Seu nome" class={campo} />
+    </label>
+    <label class="flex flex-col gap-[7px]">
+      <span class={rotulo}>E-mail</span>
+      <input type="email" name="email" required autocomplete="email" placeholder="seu@email.com" class={campo} />
+    </label>
+    <label class="flex flex-col gap-[7px]">
+      <span class={rotulo}>Mensagem</span>
+      <textarea name="mensagem" rows="5" required placeholder="Escreva sua mensagem" class:list={[campo, 'resize-y']}
+      ></textarea>
+    </label>
+
+    <p id="erro-contato" class="hidden text-[15px] text-terra" role="alert">
+      Não foi possível enviar agora. Tente de novo ou escreva direto para
+      <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+
+    <button
+      type="submit"
+      class="min-h-[50px] min-w-[min(100%,200px)] cursor-pointer self-start bg-mata px-[30px] py-3.5 font-serif text-[17px] font-bold text-creme shadow-[0_10px_24px_rgb(44_51_31/0.16)] transition-colors hover:bg-terra disabled:cursor-wait disabled:opacity-70"
+    >
+      Enviar
+    </button>
+    {
+      !formulario && (
+        <p class="text-[13.5px] leading-normal text-tinta-apagada">
+          Ao enviar, seu programa de e-mail abre com a mensagem pronta.
+        </p>
+      )
+    }
+  </form>
+
+  <div id="sucesso-contato" class="hidden flex-col gap-3.5 py-5" role="status">
+    <p class={rotulo}>Mensagem recebida</p>
+    <h3 class="font-serif text-[clamp(20px,1.74vw,25px)] font-bold text-mata">Obrigado pelo contato.</h3>
+    <p class="text-base leading-[1.7] text-tinta-suave">
+      Responderemos pelo e-mail informado. Como a escola fica longe da cidade, a resposta pode levar
+      alguns dias.
+    </p>
+    <button
+      type="button"
+      id="nova-mensagem"
+      class="cursor-pointer self-start border-b border-urucum pb-[3px] text-[15px] text-terra"
+    >
+      Enviar outra mensagem
+    </button>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('form-contato') as HTMLFormElement;
+  const sucesso = document.getElementById('sucesso-contato')!;
+  const erro = document.getElementById('erro-contato')!;
+  const enviar = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+
+  form.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    const dados = new FormData(form);
+    const destino = form.dataset.destino;
+
+    // Sem serviço configurado: abre o e-mail da pessoa com tudo preenchido
+    if (!destino) {
+      const assunto = `Contato pelo site: ${dados.get('nome')}`;
+      const corpo = `${dados.get('mensagem')}\n\n${dados.get('nome')} (${dados.get('email')})`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+      return;
+    }
+
+    // Com serviço configurado (Formspree, Web3Forms...): envia sem sair da página
+    enviar.disabled = true;
+    erro.classList.add('hidden');
+    try {
+      const resposta = await fetch(destino, {
+        method: 'POST',
+        body: dados,
+        headers: { Accept: 'application/json' },
+      });
+      if (!resposta.ok) throw new Error(String(resposta.status));
+      form.reset();
+      form.classList.add('hidden');
+      sucesso.classList.replace('hidden', 'flex');
+    } catch {
+      erro.classList.remove('hidden');
+    } finally {
+      enviar.disabled = false;
+    }
+  });
+
+  document.getElementById('nova-mensagem')?.addEventListener('click', () => {
+    sucesso.classList.replace('flex', 'hidden');
+    form.classList.remove('hidden');
+  });
+</script>

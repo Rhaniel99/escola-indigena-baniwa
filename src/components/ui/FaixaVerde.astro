@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/logo-pamaali.png';
+
+interface Props {
+  id?: string;
+  /** De que lado fica a logo grande apagada ao fundo */
+  logo?: 'esquerda' | 'direita';
+  class?: string;
+}
+
+const { id, logo: lado = 'esquerda', class: classe } = Astro.props;
+---
+
+<!-- Faixa verde de largura total, com a logo apagada ao fundo -->
+<section
+  id={id}
+  class:list={[
+    'px-pagina relative scroll-mt-12 overflow-hidden bg-mata py-[clamp(48px,8vw,90px)] text-creme',
+    classe,
+  ]}
+>
+  <Image
+    src={logo}
+    alt=""
+    width={460}
+    class:list={[
+      'pointer-events-none absolute w-auto opacity-[0.06] invert',
+      lado === 'esquerda' ? '-bottom-[120px] -left-[90px] h-[460px]' : '-top-20 -right-[60px] h-[420px]',
+    ]}
+  />
+  <div class="relative">
+    <slot />
+  </div>
+</section>

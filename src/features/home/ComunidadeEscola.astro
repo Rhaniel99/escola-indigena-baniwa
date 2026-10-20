@@ -1,0 +1,57 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+import fotoDeCima from '@/assets/fotos/escola-vista-de-cima.jpg';
+
+const numeros = [
+  { valor: '2000', texto: 'ano em que nasce a comunidade-escola' },
+  { valor: '3,4 mi ha', texto: 'de território na bacia do rio Içana' },
+  { valor: '3 rios', texto: 'Içana, Aiari e Cuiari, de onde vêm os alunos' },
+];
+---
+
+<section class="px-pagina pt-2.5 pb-[clamp(53px,8vw,96px)]">
+  <TituloSecao class="mb-[30px]">Uma comunidade-escola</TituloSecao>
+
+  <div class="flex flex-wrap items-stretch gap-[26px]">
+    <figure class="min-w-0 flex-[3_1_480px]">
+      <div class="relative h-[clamp(240px,34vw,460px)]">
+        <ImagemSlot
+          src={fotoDeCima}
+          alt="Vista de cima da Escola Pamáali: as casas em fila na clareira, a floresta em volta e o rio Içana no canto"
+          sizes="(min-width: 900px) 60vw, 100vw"
+          placeholder="vista aérea da escola"
+        />
+      </div>
+      <figcaption class="mt-2.5 text-[13.5px] text-tinta-apagada">
+        A escola vista de cima, entre a floresta e o rio Içana.
+      </figcaption>
+    </figure>
+
+    <div class="flex min-w-0 flex-[2_1_320px] flex-col justify-between gap-8">
+      <div>
+        <h3 class="mb-4 font-serif text-[clamp(24px,2.3vw,32px)] leading-[1.2] font-bold text-mata">
+          Morar, estudar e cuidar da escola no meio da floresta
+        </h3>
+        <p class="max-w-[52ch] text-base leading-[1.75] text-tinta-suave">
+          Durante as etapas, os alunos vivem na Pamáali. A escola reúne dormitórios, salas de aula,
+          refeitório, biblioteca e casa de farinha, além de trilhas de estudo, viveiro de mudas e áreas de
+          manejo agroflorestal. A gestão segue a organização das próprias comunidades, e os alunos
+          também assumem tarefas na administração do dia a dia.
+        </p>
+      </div>
+
+      <dl class="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-5">
+        {
+          numeros.map((n) => (
+            <div class="border-t-3 border-urucum pt-3">
+              <dt class="sr-only">{n.texto}</dt>
+              <dd class="font-serif text-[clamp(24px,2.1vw,30px)] font-bold text-mata">{n.valor}</dd>
+              <dd class="mt-1 text-sm leading-snug text-tinta-suave" aria-hidden="true">{n.texto}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

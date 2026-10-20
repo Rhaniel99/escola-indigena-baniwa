@@ -1,0 +1,60 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+
+const momentos = [
+  {
+    quando: 'Cedo',
+    rotulo: 'Despertar',
+    texto: 'O dia começa cedo, com banho no rio, as tarefas coletivas e o café da manhã.',
+  },
+  {
+    quando: 'Manhã',
+    rotulo: 'Sala de aula',
+    texto: 'Português, matemática, ciências, história, geografia e informática, sempre em diálogo com o conhecimento tradicional.',
+  },
+  {
+    quando: 'Tarde',
+    rotulo: 'Campo',
+    texto: 'Atividades tradicionais: pescar, abrir roçados, plantar e colher, fazer farinha e cestaria.',
+  },
+  {
+    quando: 'Noite',
+    rotulo: 'Estudo e convivência',
+    texto: 'Jantar coletivo, estudo em grupo e conversa antes de dormir.',
+    destaque: true,
+  },
+];
+
+const funcoes = ['Capitãozinho da semana', 'Monitor', 'Bibliotecário'];
+---
+
+<section class="px-pagina pt-[clamp(53px,8vw,96px)] pb-[clamp(46px,8vw,84px)]">
+  <TituloSecao class="mb-10">Uma rotina</TituloSecao>
+
+  <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,210px),1fr))] gap-x-[34px] gap-y-10">
+    {
+      momentos.map((m) => (
+        <li class:list={['border-t-3 pt-4', m.destaque ? 'border-terra' : 'border-urucum']}>
+          <p class="mb-1 font-serif text-[clamp(27px,2.36vw,34px)] font-bold text-mata">{m.quando}</p>
+          <p class="mb-2.5 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">{m.rotulo}</p>
+          <p class="text-[15.5px] leading-[1.65] text-tinta-suave">{m.texto}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <!-- Responsabilidades dos alunos -->
+  <div class="mt-[clamp(40px,5vw,64px)] flex flex-wrap items-center gap-x-10 gap-y-5 bg-palha-escura px-[clamp(22px,3vw,36px)] py-6">
+    <p class="max-w-[52ch] flex-[1_1_320px] text-base leading-[1.7] text-tinta-suave">
+      <strong class="font-serif text-lg font-semibold text-mata">A escola também é dos alunos.</strong>{' '}
+      Em cada período, um estudante fica responsável pelo grupo e participa da administração da escola.
+    </p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-3">
+      {
+        funcoes.map((f) => (
+          <li class="border-b-2 border-urucum pb-[3px] font-serif text-lg font-semibold text-mata">{f}</li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

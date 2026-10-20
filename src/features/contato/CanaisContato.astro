@@ -1,0 +1,37 @@
+---
+import { site } from '@/data/site';
+---
+
+<!-- E-mail, telefone e localização -->
+<div class="flex flex-col gap-[34px]">
+  <div class="border-t-3 border-urucum pt-4">
+    <p class="mb-2 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">E-mail</p>
+    <a
+      href={`mailto:${site.contato.email}`}
+      class="border-b-2 border-urucum/50 font-serif text-[clamp(26px,2.8vw,38px)] font-bold [overflow-wrap:anywhere] text-mata no-underline hover:border-urucum hover:text-terra"
+    >
+      {site.contato.email}
+    </a>
+  </div>
+
+  <div class="border-t-3 border-urucum pt-4">
+    <p class="mb-2 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">Telefone</p>
+    <a
+      href={`tel:+55${site.contato.telefone.replace(/\D/g, '')}`}
+      class="font-serif text-[clamp(26px,2.8vw,38px)] font-bold text-mata no-underline hover:text-terra"
+    >
+      {site.contato.telefone}
+    </a>
+  </div>
+
+  <div class="border-t-3 border-terra pt-4">
+    <p class="mb-2 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">Onde fica</p>
+    <p class="max-w-[32ch] font-serif text-[21px] leading-[1.45] font-semibold text-mata">
+      {site.contato.localizacao}
+    </p>
+    <p class="mt-3 max-w-[44ch] text-[15.5px] leading-[1.65] text-tinta-suave">
+      A escola fica na floresta, às margens do Içana, longe da cidade. Visitas precisam ser combinadas
+      antes com a escola e a OIBI.
+    </p>
+  </div>
+</div>

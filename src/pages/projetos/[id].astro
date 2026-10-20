@@ -1,0 +1,81 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import CardProjeto from '@/features/projetos/CardProjeto.astro';
+import { formatarData, listarProjetos, type Projeto } from '@/features/projetos/projetos';
+
+export const getStaticPaths = (async () => {
+  const projetos = await listarProjetos();
+  return projetos.map((projeto) => ({
+    params: { id: projeto.id },
+    props: { projeto, outros: projetos.filter((p) => p.id !== projeto.id).slice(0, 3) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  projeto: Projeto;
+  outros: Projeto[];
+}
+
+const { projeto, outros } = Astro.props;
+const { titulo, resumo, data, categoria, capa, capaAlt, parceiros } = projeto.data;
+const { Content } = await render(projeto);
+---
+
+<BaseLayout titulo={titulo} descricao={resumo} imagem={capa} tipo="article">
+  <article>
+    <header class="px-pagina pt-[clamp(40px,6vw,72px)]">
+      <a href="/projetos" class="text-[14.5px] no-underline">← Todos os projetos</a>
+      <p class="rotulo mt-8 mb-3.5 text-terra">
+        {categoria} · <time datetime={data.toISOString()}>{formatarData(data)}</time>
+      </p>
+      <h1 class="max-w-[22ch] font-serif text-[clamp(32px,4vw,54px)] leading-[1.08] font-bold text-mata">
+        {titulo}
+      </h1>
+      <p class="mt-5 max-w-[60ch] font-serif text-[clamp(18px,1.6vw,21px)] leading-[1.5] font-semibold text-tinta-suave">
+        {resumo}
+      </p>
+    </header>
+
+    <figure class="px-pagina mt-[clamp(28px,4vw,44px)]">
+      <div class="relative h-[clamp(240px,46vw,560px)]">
+        <ImagemSlot src={capa} alt={capaAlt} prioridade placeholder="capa do projeto" />
+      </div>
+    </figure>
+
+    <div class="px-pagina flex flex-wrap items-start gap-x-16 gap-y-10 pt-[clamp(36px,5vw,64px)] pb-[clamp(53px,8vw,96px)]">
+      <div class="texto-corrido min-w-0 flex-[1_1_520px]">
+        <Content />
+      </div>
+
+      {
+        parceiros && parceiros.length > 0 && (
+          <aside class="min-w-0 flex-[0_1_280px] border-t-3 border-urucum pt-4 nav:sticky nav:top-6">
+            <p class="mb-3 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">Quem fez</p>
+            <ul class="flex flex-col">
+              {parceiros.map((p) => (
+                <li class="border-b border-dashed border-terra/30 py-2.5 text-[15.5px] text-tinta-suave">{p}</li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+  </article>
+
+  {
+    outros.length > 0 && (
+      <section class="px-pagina border-t border-terra/20 pt-[clamp(48px,7vw,80px)] pb-[clamp(53px,8vw,96px)]">
+        <TituloSecao class="mb-[30px]">Outros projetos</TituloSecao>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-[26px]">
+          {outros.map((p) => (
+            <CardProjeto projeto={p} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

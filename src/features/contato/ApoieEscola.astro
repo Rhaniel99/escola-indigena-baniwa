@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/logo-pamaali.png';
+
+const caminhos = [
+  {
+    rotulo: 'Primeiro contato',
+    nome: 'OIBI (Organização Indígena da Bacia do Içana)',
+    texto: 'Representa as comunidades, recebe as propostas de apoio e orienta cada parceria.',
+    principal: true,
+  },
+  {
+    nome: 'ACEP (Associação do Conselho da Escola Pamáali)',
+    texto: 'Cuida da gestão da escola junto às comunidades e às políticas públicas de educação.',
+  },
+  {
+    nome: 'Instituto Socioambiental (ISA)',
+    texto: 'Parcerias técnicas e projetos de sustentabilidade no Rio Negro.',
+  },
+  {
+    nome: 'FOIRN',
+    texto: 'Articulação com o movimento indígena de toda a região.',
+  },
+];
+---
+
+<!-- Faixa marrom: como apoiar a escola -->
+<section class="px-pagina relative overflow-hidden bg-terra py-[clamp(48px,8vw,90px)] text-creme">
+  <Image
+    src={logo}
+    alt=""
+    width={460}
+    class="pointer-events-none absolute -bottom-[120px] -left-[90px] h-[460px] w-auto opacity-[0.06] invert"
+  />
+  <div class="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-start gap-x-[72px] gap-y-12">
+    <div class="max-w-[560px]">
+      <p class="rotulo mb-[18px] text-urucum-claro">Apoie a Pamáali</p>
+      <h2 class="mb-[22px] font-serif text-[clamp(28px,3.2vw,42px)] leading-[1.18] font-bold">
+        Quer contribuir com a escola?
+      </h2>
+      <p class="mb-4 max-w-[52ch] text-[16.5px] leading-[1.75] text-creme-suave">
+        A Pamáali existe graças a muitos parceiros e colaboradores. O apoio chega por meio das
+        organizações que caminham com a escola desde o início.
+      </p>
+      <p class="max-w-[52ch] text-[16.5px] leading-[1.75] text-creme-suave">
+        O primeiro passo é falar com a <strong class="font-semibold text-creme">OIBI</strong>, que
+        representa as comunidades e orienta cada proposta.
+      </p>
+    </div>
+
+    <ul class="flex flex-col gap-[22px] pt-2">
+      {
+        caminhos.map((c) => (
+          <li class:list={['border-l-2 pl-[18px]', c.principal ? 'border-urucum' : 'border-creme-suave/45']}>
+            {c.rotulo && (
+              <p class="mb-1 text-[12.5px] font-semibold tracking-[0.14em] text-urucum-claro uppercase">{c.rotulo}</p>
+            )}
+            <p class="mb-1 font-serif text-[19px] font-semibold">{c.nome}</p>
+            <p class="text-[15.5px] leading-[1.65] text-creme-suave">{c.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

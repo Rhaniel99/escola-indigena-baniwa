@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/ui/HeroPagina.astro';
+import ChamadaProjetos from '@/components/ui/ChamadaProjetos.astro';
+import Rotina from '@/features/dia-a-dia/Rotina.astro';
+import Alimentacao from '@/features/dia-a-dia/Alimentacao.astro';
+import AtividadesCampo from '@/features/dia-a-dia/AtividadesCampo.astro';
+import EspacosEscola from '@/features/dia-a-dia/EspacosEscola.astro';
+---
+
+<BaseLayout
+  titulo="O Dia a Dia"
+  descricao="Como é a rotina dos alunos na Escola Pamáali: aulas, roçado, pesca, cestaria, alimentação e os espaços onde vivem e estudam durante as etapas."
+>
+  <HeroPagina
+    cor="terra"
+    rotulo="O Dia a Dia · Vida na escola"
+    titulo="Estudo, território e comunidade"
+    destaque="no mesmo dia"
+    citacao="Durante as etapas, os alunos moram na escola. A rotina se divide entre a sala de aula, o campo e o trabalho coletivo que mantém a escola viva."
+    texto="Cada um tem sua parte: cozinhar, pescar, cuidar do roçado, limpar os espaços. Aprender também é saber viver junto."
+    placeholder="foto de destaque: amanhecer na escola, alunos no porto ou no pátio (horizontal)"
+  />
+  <Rotina />
+  <Alimentacao />
+  <AtividadesCampo />
+  <EspacosEscola />
+  <ChamadaProjetos />
+</BaseLayout>

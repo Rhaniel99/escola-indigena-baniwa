@@ -1,0 +1,72 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+---
+
+<section id="parceiros" class="px-pagina scroll-mt-12 border-t border-terra/20 pt-[clamp(53px,8vw,96px)] pb-[clamp(55px,8vw,100px)]">
+  <TituloSecao class="mb-4">Parceiros históricos</TituloSecao>
+  <p class="mb-10 max-w-[58ch] text-[16.5px] leading-[1.75] text-tinta-suave">
+    Quatro organizações caminham com a Pamáali desde os primeiros anos, cada uma com um papel diferente
+    na construção da escola.
+  </p>
+
+  <div class="flex flex-wrap items-start gap-[26px]">
+    <!-- Coluna esquerda: quem idealizou e quem conduz -->
+    <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-[26px]">
+      <article class="bg-palha-escura">
+        <div class="relative h-[clamp(161px,24.1vw,260px)]">
+          <ImagemSlot placeholder="foto: assembleia ou liderança da OIBI no Içana" />
+        </div>
+        <div class="px-7 pt-6 pb-7">
+          <p class="mb-2 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">Idealizadora</p>
+          <h3 class="mb-2.5 font-serif text-[clamp(20px,1.74vw,25px)] font-bold text-mata">OIBI</h3>
+          <p class="max-w-[48ch] text-base leading-[1.7] text-tinta-suave">
+            Organização Indígena da Bacia do Içana. Organizou os grandes encontros em que as comunidades
+            Baniwa e Coripaco decidiram que escola queriam, e segue conduzindo a Pamáali.
+          </p>
+        </div>
+      </article>
+
+      <article class="bg-mata px-7 pt-6 pb-7 text-creme">
+        <p class="mb-2 text-[12.5px] font-semibold tracking-[0.14em] text-urucum-claro uppercase">
+          Gestão da escola · desde 2001
+        </p>
+        <h3 class="mb-2 font-serif text-[23px] font-bold">ACEP</h3>
+        <p class="text-[15.5px] leading-[1.7] text-areia">
+          Associação do Conselho da Escola Pamáali. Gere as atividades escolares junto às comunidades e
+          leva as discussões da escola às políticas públicas de educação indígena nos âmbitos municipal,
+          estadual e federal.
+        </p>
+      </article>
+    </div>
+
+    <!-- Coluna direita: apoio e articulação regional (deslocada para baixo, como no design) -->
+    <div class="mt-[clamp(16px,calc((100vw-720px)*0.25),70px)] flex min-w-0 flex-[1_1_340px] flex-col gap-[26px]">
+      <article class="bg-terra text-creme">
+        <div class="relative h-[clamp(105px,15.7vw,170px)]">
+          <ImagemSlot placeholder="foto: atividade com o ISA (assessoria, oficina)" />
+        </div>
+        <div class="px-[26px] pt-[22px] pb-[26px]">
+          <p class="mb-2 text-[12.5px] font-semibold tracking-[0.14em] text-urucum-claro uppercase">
+            Assessoria socioambiental
+          </p>
+          <h3 class="mb-2 font-serif text-[23px] font-bold">Instituto Socioambiental (ISA)</h3>
+          <p class="text-[15.5px] leading-[1.7] text-creme-suave">
+            Apoio técnico e pedagógico à proposta da escola e às iniciativas de manejo e
+            sustentabilidade no Rio Negro.
+          </p>
+        </div>
+      </article>
+      <article class="bg-palha-escura px-[26px] pt-6 pb-[26px] sm:mr-[12%]">
+        <p class="mb-2 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">
+          Representação regional
+        </p>
+        <h3 class="mb-2 font-serif text-[23px] font-bold text-mata">FOIRN</h3>
+        <p class="text-[15.5px] leading-[1.7] text-tinta-suave">
+          Federação das Organizações Indígenas do Rio Negro. Reúne organizações de base de toda a bacia do
+          Rio Negro e articula a escola ao movimento indígena da região.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>

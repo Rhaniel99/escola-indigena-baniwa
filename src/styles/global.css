@@ -70,3 +70,88 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
+/* Rolagem suave ao clicar nos links internos (#proposta...), respeitando quem prefere sem animação */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Transição suave entre páginas (View Transitions nativas do navegador).
+ * Não usa JavaScript: quem não suporta simplesmente troca de página normalmente.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* O cabeçalho fica parado; só o conteúdo troca */
+  .cabecalho {
+    view-transition-name: cabecalho;
+  }
+
+  ::view-transition-old(root) {
+    animation: 180ms ease-in both sumir;
+  }
+
+  ::view-transition-new(root) {
+    animation: 280ms ease-out both surgir;
+  }
+}
+
+@keyframes sumir {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/*
+ * Texto dos posts de projetos (o que vem do Markdown).
+ * Como o Markdown gera HTML puro, sem classes, o estilo é aplicado pela classe do contêiner.
+ */
+@layer components {
+  .texto-corrido {
+    @apply max-w-[68ch] text-[17px] leading-[1.8] text-tinta-suave;
+
+    & > * + * {
+      @apply mt-5;
+    }
+    & h2 {
+      @apply mt-12 font-serif text-[clamp(22px,2vw,28px)] leading-tight font-bold text-mata;
+    }
+    & h3 {
+      @apply mt-9 font-serif text-xl font-bold text-mata;
+    }
+    & a {
+      @apply border-b border-urucum no-underline;
+    }
+    & strong {
+      @apply font-semibold text-tinta;
+    }
+    & ul,
+    & ol {
+      @apply flex flex-col gap-2 pl-6;
+    }
+    & ul {
+      @apply list-disc marker:text-urucum;
+    }
+    & ol {
+      @apply list-decimal marker:font-semibold marker:text-terra;
+    }
+    & blockquote {
+      @apply border-l-3 border-urucum pl-5 font-serif text-xl leading-normal font-semibold text-mata;
+    }
+    & img {
+      @apply my-8 h-auto w-full;
+    }
+  }
+}

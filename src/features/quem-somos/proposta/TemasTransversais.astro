@@ -1,0 +1,46 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+
+const temas = [
+  { titulo: 'Desenvolvimento sustentável', texto: 'Manejo da floresta, dos rios e dos recursos do território.' },
+  { titulo: 'Direitos e movimento indígena', texto: 'Participação política, direitos territoriais e organização coletiva.' },
+  { titulo: 'Ética Baniwa', texto: 'Valores, cosmologia e as relações comunitárias tradicionais.' },
+  { titulo: 'Política e educação para a saúde', texto: 'Saúde indígena e a articulação com o sistema de saúde ocidental.' },
+];
+---
+
+<div class="px-pagina pt-[clamp(53px,8vw,96px)] pb-[clamp(50px,8vw,90px)]">
+  <TituloSecao class="mb-4">Temas transversais</TituloSecao>
+  <p class="mb-11 max-w-[58ch] text-[16.5px] leading-[1.75] text-tinta-suave">
+    Quatro eixos atravessam todas as disciplinas, do núcleo comum ao conhecimento tradicional.
+  </p>
+
+  <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-x-[34px] gap-y-10">
+    {
+      temas.map((tema, i) => {
+        const marrom = i >= 2;
+        return (
+          <li
+            class:list={[
+              'border-t-3 pt-4',
+              marrom ? 'border-terra' : 'border-urucum',
+              // deslocamento em "escada" das colunas pares, como no design
+              i % 2 === 1 && 'sm:mt-[clamp(16px,calc((100vw-720px)*0.25),28px)]',
+            ]}
+          >
+            <p
+              class:list={[
+                'mb-2.5 font-serif text-[clamp(42px,3.75vw,54px)] leading-none font-bold',
+                marrom ? 'text-terra' : 'text-urucum',
+              ]}
+            >
+              {i + 1}
+            </p>
+            <h3 class="mb-2 font-serif text-[21px] font-bold text-mata">{tema.titulo}</h3>
+            <p class="text-[15.5px] leading-[1.65] text-tinta-suave">{tema.texto}</p>
+          </li>
+        );
+      })
+    }
+  </ol>
+</div>

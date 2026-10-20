@@ -1,0 +1,24 @@
+---
+interface Props {
+  rotulo: string;
+  titulo: string;
+  /** Parte final do título, em ocre */
+  destaque?: string;
+  /** Frase curta que fica à direita do título (embaixo, no celular) */
+  texto?: string;
+}
+
+const { rotulo, titulo, destaque, texto } = Astro.props;
+---
+
+<!-- Abertura simples, sem foto, para páginas como Galeria e Contato -->
+<section class="px-pagina flex flex-wrap items-end justify-between gap-x-16 gap-y-6 pt-[clamp(46px,8vw,84px)]">
+  <div class="max-w-[700px]">
+    <p class="rotulo mb-3.5 text-terra">{rotulo}</p>
+    <h1 class="font-serif text-[clamp(34px,4.2vw,58px)] leading-[1.08] font-bold text-mata">
+      {titulo}{destaque && ' '}
+      {destaque && <span class="text-urucum">{destaque}</span>}
+    </h1>
+  </div>
+  {texto && <p class="max-w-[380px] text-[16.5px] leading-[1.75] text-tinta-suave">{texto}</p>}
+</section>

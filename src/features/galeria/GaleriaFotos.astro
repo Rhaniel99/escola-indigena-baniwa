@@ -1,0 +1,224 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { categorias, fotos, type Categoria } from '@/data/galeria';
+
+// Só mostra filtros das categorias que têm pelo menos uma foto
+const categoriasComFoto = (Object.keys(categorias) as Categoria[]).filter((c) =>
+  fotos.some((f) => f.categoria === c),
+);
+
+// Versão grande de cada foto, usada na visualização ampliada
+const fotosComAmpliada = await Promise.all(
+  fotos.map(async (f) => ({
+    ...f,
+    ampliada: (await getImage({ src: f.foto, width: Math.min(1600, f.foto.width), format: 'webp' })).src,
+  })),
+);
+---
+
+<section class="px-pagina pt-[clamp(40px,6vw,56px)] pb-[clamp(55px,8vw,100px)]">
+  <!-- Filtros -->
+  <div class="mb-[clamp(28px,4vw,44px)] flex flex-wrap items-center gap-[18px]">
+    <div
+      role="group"
+      aria-label="Filtrar fotos por tema"
+      class="filtros-galeria flex max-w-full gap-x-[26px] overflow-x-auto pb-1 [scrollbar-width:none]"
+    >
+      <button type="button" data-filtro="todas" aria-pressed="true" class="filtro">Todas</button>
+      {
+        categoriasComFoto.map((c) => (
+          <button type="button" data-filtro={c} aria-pressed="false" class="filtro">
+            {categorias[c]}
+          </button>
+        ))
+      }
+    </div>
+    <span
+      class="h-px min-w-[60px] flex-1 bg-[repeating-linear-gradient(90deg,rgb(90_56_37/0.5)_0_4px,transparent_4px_10px)]"
+      aria-hidden="true"></span>
+  </div>
+
+  <!-- Mosaico -->
+  <ul
+    class="grade-galeria grid auto-rows-[clamp(140px,17vw,230px)] grid-flow-dense grid-cols-2 gap-[clamp(10px,1.4vw,18px)] md:grid-cols-3 lg:grid-cols-4"
+  >
+    {
+      fotosComAmpliada.map((f, i) => (
+        <li
+          data-categoria={f.categoria}
+          class:list={[
+            'item-galeria min-w-0',
+            f.formato === 'grande' && 'col-span-2 row-span-2',
+            f.formato === 'largo' && 'col-span-full row-span-2',
+          ]}
+        >
+          <button
+            type="button"
+            class="group relative block size-full cursor-zoom-in overflow-hidden bg-palha-escura"
+            data-ampliada={f.ampliada}
+            data-legenda={f.legenda}
+            data-alt={f.alt}
+            aria-label={`Ampliar foto: ${f.legenda}`}
+          >
+            <Image
+              src={f.foto}
+              alt={f.alt}
+              widths={[320, 480, 720, 960, 1440].filter((l) => l <= f.foto.width)}
+              sizes={
+                f.formato === 'largo'
+                  ? '100vw'
+                  : f.formato === 'grande'
+                    ? '(min-width: 1024px) 50vw, 100vw'
+                    : '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'
+              }
+              loading={i < 4 ? 'eager' : 'lazy'}
+              class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+            <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgb(44_51_31/0.85),transparent)] px-3 pt-8 pb-2.5 text-left text-[13px] leading-snug text-creme opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+              {f.legenda}
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- Visualização ampliada -->
+<dialog
+  id="foto-ampliada"
+  aria-label="Foto ampliada"
+  class="m-0 h-dvh max-h-none w-screen max-w-none bg-mata-escura/95 p-0 text-creme backdrop:bg-transparent"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between px-4 py-3 text-sm">
+      <span id="contador-foto" class="text-areia"></span>
+      <button
+        type="button"
+        data-acao="fechar"
+        class="cursor-pointer px-3 py-2 font-semibold text-creme hover:text-urucum-claro"
+        aria-label="Fechar">Fechar ✕</button
+      >
+    </div>
+
+    <figure class="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-4 pb-6 sm:px-16">
+      <img id="imagem-ampliada" alt="" class="min-h-0 max-w-full flex-1 object-contain" />
+      <figcaption id="legenda-ampliada" class="max-w-[70ch] text-center text-[15px] text-areia"></figcaption>
+
+      <button
+        type="button"
+        data-acao="anterior"
+        aria-label="Foto anterior"
+        class="absolute top-1/2 left-1 -translate-y-1/2 cursor-pointer p-3 font-serif text-4xl text-creme/80 hover:text-urucum-claro sm:left-3"
+        >‹</button
+      >
+      <button
+        type="button"
+        data-acao="proxima"
+        aria-label="Próxima foto"
+        class="absolute top-1/2 right-1 -translate-y-1/2 cursor-pointer p-3 font-serif text-4xl text-creme/80 hover:text-urucum-claro sm:right-3"
+        >›</button
+      >
+    </figure>
+  </div>
+</dialog>
+
+<style>
+  .filtro {
+    flex-shrink: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-tinta-apagada);
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+  }
+  .filtro:hover {
+    color: var(--color-terra);
+  }
+  .filtro[aria-pressed='true'] {
+    border-bottom-color: var(--color-urucum);
+    font-weight: 700;
+    color: var(--color-mata);
+  }
+
+  /* Fotos que entram ao trocar de filtro aparecem suavemente */
+  .item-galeria:not([hidden]) {
+    animation: aparecer 0.35s ease-out;
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .item-galeria:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const filtros = document.querySelectorAll<HTMLButtonElement>('.filtros-galeria [data-filtro]');
+  const itens = [...document.querySelectorAll<HTMLLIElement>('.item-galeria')];
+
+  // Filtro por tema
+  filtros.forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const filtro = botao.dataset.filtro;
+      filtros.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+      itens.forEach((item) => {
+        item.hidden = filtro !== 'todas' && item.dataset.categoria !== filtro;
+      });
+    });
+  });
+
+  // Visualização ampliada
+  const dialogo = document.getElementById('foto-ampliada') as HTMLDialogElement;
+  const imagem = document.getElementById('imagem-ampliada') as HTMLImageElement;
+  const legenda = document.getElementById('legenda-ampliada') as HTMLElement;
+  const contador = document.getElementById('contador-foto') as HTMLElement;
+  let visiveis: HTMLButtonElement[] = [];
+  let atual = 0;
+
+  const mostrar = (indice: number) => {
+    atual = (indice + visiveis.length) % visiveis.length;
+    const botao = visiveis[atual];
+    imagem.src = botao.dataset.ampliada!;
+    imagem.alt = botao.dataset.alt!;
+    legenda.textContent = botao.dataset.legenda!;
+    contador.textContent = `${atual + 1} de ${visiveis.length}`;
+  };
+
+  itens.forEach((item) => {
+    const botao = item.querySelector('button')!;
+    botao.addEventListener('click', () => {
+      visiveis = itens.filter((i) => !i.hidden).map((i) => i.querySelector('button')!);
+      mostrar(visiveis.indexOf(botao));
+      dialogo.showModal();
+    });
+  });
+
+  dialogo.addEventListener('click', (evento) => {
+    const alvo = evento.target as HTMLElement;
+    const acao = alvo.closest<HTMLElement>('[data-acao]')?.dataset.acao;
+    if (acao === 'fechar') dialogo.close();
+    else if (acao === 'anterior') mostrar(atual - 1);
+    else if (acao === 'proxima') mostrar(atual + 1);
+    // Clique fora da foto fecha
+    else if (alvo === dialogo || alvo.tagName === 'FIGURE') dialogo.close();
+  });
+
+  dialogo.addEventListener('keydown', (evento) => {
+    if (evento.key === 'ArrowLeft') mostrar(atual - 1);
+    if (evento.key === 'ArrowRight') mostrar(atual + 1);
+  });
+
+  // Ao fechar, a foto anterior não fica "piscando" na próxima abertura
+  dialogo.addEventListener('close', () => imagem.removeAttribute('src'));
+</script>

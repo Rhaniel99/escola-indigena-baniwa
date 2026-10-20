@@ -10,10 +10,25 @@ interface Props {
   placeholder: string;
   /** Carregar logo (true só para a foto do topo da página) */
   prioridade?: boolean;
+  /** Largura que a foto ocupa na tela, para o navegador baixar o tamanho certo */
+  sizes?: string;
+  /** Qual parte da foto fica visível quando ela é cortada (CSS object-position) */
+  posicao?: string;
   class?: string;
 }
 
-const { src, alt = '', placeholder, prioridade = false, class: classe } = Astro.props;
+const {
+  src,
+  alt = '',
+  placeholder,
+  prioridade = false,
+  sizes = '100vw',
+  posicao = 'center',
+  class: classe,
+} = Astro.props;
+
+// Só gera versões menores ou iguais à foto original
+const larguras = src ? [400, 640, 960, 1280, 1600].filter((l) => l <= src.width) : [];
 ---
 
 {
@@ -21,10 +36,11 @@ const { src, alt = '', placeholder, prioridade = false, class: classe } = Astro.
     <Image
       src={src}
       alt={alt}
-      widths={[480, 800, 1200, 1600, 2000]}
-      sizes="100vw"
+      widths={larguras}
+      sizes={sizes}
       loading={prioridade ? 'eager' : 'lazy'}
       fetchpriority={prioridade ? 'high' : undefined}
+      style={{ objectPosition: posicao }}
       class:list={['absolute inset-0 size-full object-cover', classe]}
     />
   ) : (
