@@ -6,6 +6,7 @@ import ImagemSlot from '@/components/ui/ImagemSlot.astro';
 import TituloSecao from '@/components/ui/TituloSecao.astro';
 import CardProjeto from '@/features/projetos/CardProjeto.astro';
 import { formatarData, listarProjetos, type Projeto } from '@/features/projetos/projetos';
+import { caminho } from '@/lib/caminho';
 
 export const getStaticPaths = (async () => {
   const projetos = await listarProjetos();
@@ -28,7 +29,7 @@ const { Content } = await render(projeto);
 <BaseLayout titulo={titulo} descricao={resumo} imagem={capa} tipo="article">
   <article>
     <header class="px-pagina pt-[clamp(40px,6vw,72px)]">
-      <a href="/projetos" class="text-[14.5px] no-underline">← Todos os projetos</a>
+      <a href={caminho('/projetos')} class="text-[14.5px] no-underline">← Todos os projetos</a>
       <p class="rotulo mt-8 mb-3.5 text-terra">
         {categoria} · <time datetime={data.toISOString()}>{formatarData(data)}</time>
       </p>

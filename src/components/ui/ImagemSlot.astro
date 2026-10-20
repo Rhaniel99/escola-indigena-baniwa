@@ -37,6 +37,7 @@ const larguras = src ? [400, 640, 960, 1280, 1600].filter((l) => l <= src.width)
       src={src}
       alt={alt}
       widths={larguras}
+      quality={70}
       sizes={sizes}
       loading={prioridade ? 'eager' : 'lazy'}
       fetchpriority={prioridade ? 'high' : undefined}

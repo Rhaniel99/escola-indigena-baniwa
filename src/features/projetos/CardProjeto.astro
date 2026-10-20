@@ -1,4 +1,5 @@
 ---
+import { caminho } from '@/lib/caminho';
 import ImagemSlot from '@/components/ui/ImagemSlot.astro';
 import { formatarData, type Projeto } from './projetos';
 
@@ -11,10 +12,12 @@ interface Props {
 const { projeto, variante = 'normal' } = Astro.props;
 const { titulo, resumo, data, categoria, capa, capaAlt } = projeto.data;
 const destaque = variante === 'destaque';
+// No destaque o card vem logo após o h1 da página; nos demais, abaixo de um h2
+const Titulo = destaque ? 'h2' : 'h3';
 ---
 
 <a
-  href={`/projetos/${projeto.id}`}
+  href={caminho(`/projetos/${projeto.id}`)}
   class:list={[
     'group flex min-w-0 bg-palha-escura text-inherit no-underline hover:text-inherit',
     destaque ? 'flex-col nav:flex-row' : 'flex-col',
@@ -44,14 +47,14 @@ const destaque = variante === 'destaque';
     <p class="text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">
       {categoria} · <time datetime={data.toISOString()}>{formatarData(data)}</time>
     </p>
-    <h3
+    <Titulo
       class:list={[
         'font-serif font-bold text-mata transition-colors group-hover:text-terra',
         destaque ? 'text-[clamp(26px,2.6vw,36px)] leading-[1.15]' : 'text-[22px] leading-tight',
       ]}
     >
       {titulo}
-    </h3>
+    </Titulo>
     <p class:list={['text-tinta-suave', destaque ? 'text-[16.5px] leading-[1.75]' : 'text-[15px] leading-[1.65]']}>
       {resumo}
     </p>

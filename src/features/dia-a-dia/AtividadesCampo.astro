@@ -1,4 +1,5 @@
 ---
+import { caminho } from '@/lib/caminho';
 import TituloSecao from '@/components/ui/TituloSecao.astro';
 import ImagemSlot from '@/components/ui/ImagemSlot.astro';
 ---
@@ -8,7 +9,7 @@ import ImagemSlot from '@/components/ui/ImagemSlot.astro';
   <p class="mb-10 max-w-[60ch] text-[16.5px] leading-[1.75] text-tinta-suave">
     Fora da sala, o aprendizado continua com as mãos, junto aos mais velhos, que ensinam os saberes da
     agricultura, das plantas e dos animais, e ligado à{' '}
-    <a href="/quem-somos#proposta" class="border-b border-urucum no-underline">pesquisa nas comunidades</a>{' '}
+    <a href={caminho('/quem-somos#proposta')} class="border-b border-urucum no-underline">pesquisa nas comunidades</a>{' '}
     que os alunos fazem ao longo do ano.
   </p>
 

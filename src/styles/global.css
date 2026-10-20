@@ -18,7 +18,8 @@
   --color-mata-escura: #2c331f;  /* sombras e degradês */
   --color-terra: #5a3825;        /* marrom: links, títulos de seção */
   --color-urucum: #c98b3b;       /* ocre: destaques e detalhes */
-  --color-urucum-claro: #e0b36a; /* destaque sobre fundo escuro */
+  --color-urucum-claro: #e0b36a; /* destaque e rótulos sobre fundo escuro */
+  --color-urucum-escuro: #a26a2c;/* destaque em títulos sobre o fundo claro (contraste) */
   --color-creme: #f1e8d2;        /* texto sobre fundo escuro */
   --color-creme-suave: #e6d9be;
   --color-areia: #dbcfae;

@@ -2,28 +2,31 @@
 import { Image } from 'astro:assets';
 import logo from '@/assets/logo-pamaali.png';
 import { menu } from '@/data/navegacao';
+import { caminho, semBase } from '@/lib/caminho';
 
 // Marca o link da página atual (ignora a barra final: /galeria/ === /galeria)
-const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
-const ehAtual = (href: string) => href === atual;
+const atual = semBase(Astro.url.pathname);
+// Marca também a seção quando se está numa subpágina (ex.: um projeto dentro de /projetos)
+const ehAtual = (href: string) => href === atual || (href !== '/' && atual.startsWith(`${href}/`));
 ---
 
 <header
-  class="cabecalho px-pagina flex flex-wrap items-end justify-between gap-x-10 gap-y-3 border-b border-terra/20 pt-[clamp(14px,2vw,26px)] pb-[clamp(12px,1.5vw,20px)]"
+  class="cabecalho px-pagina flex flex-wrap items-end justify-between gap-x-3 gap-y-3 border-b nav:gap-x-10 border-terra/20 pt-[clamp(14px,2vw,26px)] pb-[clamp(12px,1.5vw,20px)]"
 >
-  <a href="/" class="flex min-w-0 items-center gap-[clamp(10px,1.4vw,18px)] no-underline">
+  <a href={caminho('/')} class="flex min-w-0 items-center gap-[clamp(8px,1.4vw,18px)] no-underline">
     <Image
       src={logo}
       alt="Pakadzeekarakakaroda Pamáali"
-      width={220}
-      class="h-[clamp(58px,7.5vw,104px)] w-auto shrink-0"
+      widths={[110, 220]}
+      sizes="(min-width: 900px) 110px, 56px"
+      class="h-[clamp(44px,7.5vw,104px)] min-[360px]:h-[clamp(50px,7.5vw,104px)] w-auto shrink-0"
       loading="eager"
     />
-    <span class="flex flex-col gap-1 border-l border-terra/30 pl-[clamp(10px,1.4vw,18px)]">
+    <span class="flex flex-col gap-1 border-l border-terra/30 pl-[clamp(8px,1.4vw,18px)]">
       <span class="font-serif text-[clamp(14px,1.2vw,17px)] leading-tight font-semibold text-mata">
         Escola Indígena Baniwa<br />e Coripaco
       </span>
-      <span class="text-[clamp(10px,0.8vw,11.5px)] tracking-[0.14em] text-terra uppercase">
+      <span class="text-[clamp(12px,0.85vw,12.5px)] tracking-[0.1em] min-[360px]:tracking-[0.14em] text-terra uppercase">
         Médio Rio Içana · AM
       </span>
     </span>
@@ -34,7 +37,7 @@ const ehAtual = (href: string) => href === atual;
     {
       menu.map((item) => (
         <a
-          href={item.href}
+          href={caminho(item.href)}
           aria-current={ehAtual(item.href) ? 'page' : undefined}
           class:list={[
             'border-b-2 pb-[3px] no-underline',
@@ -56,7 +59,7 @@ const ehAtual = (href: string) => href === atual;
     aria-label="Abrir menu"
     aria-expanded="false"
     aria-controls="menu-mobile"
-    class="flex size-12 shrink-0 cursor-pointer flex-col justify-center gap-[5px] self-center border border-terra/35 px-3 nav:hidden"
+    class="flex size-11 min-[360px]:size-12 shrink-0 cursor-pointer flex-col justify-center gap-[5px] self-center border border-terra/35 px-3 nav:hidden"
   >
     <span class="block h-0.5 bg-mata"></span>
     <span class="block h-0.5 bg-mata"></span>
@@ -72,7 +75,7 @@ const ehAtual = (href: string) => href === atual;
     {
       menu.map((item) => (
         <a
-          href={item.href}
+          href={caminho(item.href)}
           aria-current={ehAtual(item.href) ? 'page' : undefined}
           class:list={[
             'border-b border-dashed border-terra/30 py-3.5 text-base no-underline',

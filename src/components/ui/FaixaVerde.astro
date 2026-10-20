@@ -25,7 +25,7 @@ const { id, logo: lado = 'esquerda', class: classe } = Astro.props;
     alt=""
     width={460}
     class:list={[
-      'pointer-events-none absolute w-auto opacity-[0.06] invert',
+      'pointer-events-none absolute w-auto max-w-none opacity-[0.06] invert',
       lado === 'esquerda' ? '-bottom-[120px] -left-[90px] h-[460px]' : '-top-20 -right-[60px] h-[420px]',
     ]}
   />

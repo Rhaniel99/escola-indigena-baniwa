@@ -1,4 +1,5 @@
 ---
+import { caminho } from '@/lib/caminho';
 import TituloSecao from '@/components/ui/TituloSecao.astro';
 import ImagemSlot from '@/components/ui/ImagemSlot.astro';
 import fotoPredios from '@/assets/fotos/predios-da-escola.jpg';
@@ -48,7 +49,7 @@ const cardsMenores = [
 
   <div class="flex flex-wrap gap-[26px]">
     <!-- Card grande -->
-    <a href="/quem-somos" class="block min-w-0 flex-[2_1_460px] bg-palha-escura text-inherit no-underline hover:text-inherit group">
+    <a href={caminho('/quem-somos')} class="block min-w-0 flex-[2_1_460px] bg-palha-escura text-inherit no-underline hover:text-inherit group">
       <div class="relative h-[clamp(186px,27.8vw,300px)] overflow-hidden">
         <ImagemSlot
           src={fotoPredios}
@@ -70,7 +71,7 @@ const cardsMenores = [
 
     <!-- Card de texto (marrom) -->
     <a
-      href="/quem-somos#proposta"
+      href={caminho('/quem-somos#proposta')}
       class="flex min-w-0 flex-[1_1_240px] flex-col justify-between bg-terra p-[26px] text-creme no-underline hover:text-creme hover:bg-[#4d2f1f]"
     >
       <h3 class="mb-5 font-serif text-[clamp(20px,1.74vw,25px)] font-bold">Proposta Pedagógica</h3>
@@ -83,7 +84,7 @@ const cardsMenores = [
     <!-- Cards menores -->
     {
       cardsMenores.map((card) => (
-        <a href={card.href} class="group block min-w-0 flex-[1_1_240px] bg-palha-escura text-inherit no-underline hover:text-inherit">
+        <a href={caminho(card.href)} class="group block min-w-0 flex-[1_1_240px] bg-palha-escura text-inherit no-underline hover:text-inherit">
           <div class="relative h-[clamp(118px,17.6vw,190px)] overflow-hidden">
             <ImagemSlot
               src={card.foto}
