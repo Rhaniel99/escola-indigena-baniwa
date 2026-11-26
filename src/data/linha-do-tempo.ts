@@ -1,5 +1,6 @@
 export interface Marco {
-  ano: number;
+  /** Ano ou período (ex.: 1992 ou "1995-97") */
+  ano: number | string;
   /** Palavra-chave do período (aparece na Quem Somos) */
   rotulo: string;
   /** Texto completo (Quem Somos) */
@@ -13,32 +14,51 @@ export interface Marco {
 export const linhaDoTempo: Marco[] = [
   {
     ano: 1992,
-    rotulo: 'Organização',
+    rotulo: 'Nasce a OIBI',
     texto: 'As comunidades Baniwa do Içana se organizam na OIBI, a Organização Indígena da Bacia do Içana.',
-    resumo: 'As comunidades do Içana se organizam na OIBI e passam a exigir uma escola própria.',
+    resumo: 'Nasce a OIBI - Associação Indígena da Bacia do Içana.',
+    destaque: true,
   },
   {
-    ano: 1996,
+    ano: '1995-97',
     rotulo: 'Mobilização',
-    texto: 'Grandes encontros organizados pela OIBI discutem, com toda a população Baniwa e Coripaco, que escola as comunidades querem: seus objetivos, método e funcionamento.',
+    texto: 'Grandes encontros organizados pela OIBI discutem, com o povo Baniwa e Coripaco, sobre que tipo de escola as comunidades querem, seus objetivos, métodos e funcionamento.',
+    resumo: 'Três encontros definem o que seria a escola e como funcionaria.',
+    destaque: true,
+  },
+  {
+    ano: 1998,
+    rotulo: 'A grafia Baniwa',
+    texto: 'Definição da grafia Baniwa, através de oficinas e Implantação da Escola Pamáali.',
+    resumo: 'Oficinas definem a escrita da língua Baniwa.',
+    destaque: true,
+  },
+  {
+    ano: 1999,
+    rotulo: 'Começa a construção',
+    texto: 'Em setembro de 1999 durante o quarto encontro de educação, se deu início a limpeza do local e inicia construção das estruturas da escola Pamáali.',
+    resumo: '4º encontro: limpeza do local e obras.',
+    destaque: true,
   },
   {
     ano: 2000,
-    rotulo: 'Implantação',
-    texto: 'Em setembro, nasce dessas assembleias uma comunidade-escola às margens do Médio Içana, na Terra Indígena Alto Rio Negro.',
-    resumo: 'A Escola Pamáali é implantada às margens do Médio Içana.',
+    rotulo: 'Início das aulas',
+    texto: 'Em 29 de agosto, começam as atividades.',
+    resumo: 'Em 29 de agosto, começam as atividades.',
+    destaque: true,
   },
   {
-    ano: 2001,
-    rotulo: 'Fundamental',
-    texto: 'Começam as turmas dos anos finais do ensino fundamental. Em dezembro, é fundada a ACEP, a associação do conselho da escola.',
-    resumo: 'Começam as turmas dos anos finais do ensino fundamental.',
+    ano: 2004,
+    rotulo: 'Projeto Político Pedagógico',
+    texto: 'Aprovado em maio pelo Conselho Municipal de Educação.',
+    resumo: 'Aprovado em maio pelo Conselho Municipal de Educação.',
+    destaque: true,
   },
   {
-    ano: 2007,
-    rotulo: 'Ensino médio',
-    texto: 'O ensino médio é reconhecido, e os jovens seguem estudando sem precisar deixar o território.',
-    resumo: 'A escola conquista o ensino médio, sem que os jovens precisem deixar o território.',
+    ano: 2016,
+    rotulo: 'Reconhecimento do MEC',
+    texto: 'Em 2016 a escola Recebeu certificado de reconhecimento pelo MEC -“Certificado de Inovação e Criatividade na educação Básica”, como a instituição de referência para inovação e a criatividade na educação básica do Brasil.',
+    resumo: 'Reconhecimento do MEC - Certificado de Inovação e Criatividade na educação Básica.',
     destaque: true,
   },
 ];

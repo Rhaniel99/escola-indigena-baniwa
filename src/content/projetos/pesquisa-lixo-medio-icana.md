@@ -1,32 +1,39 @@
 ---
-# TEXTO PARA A ESCOLA COMPLETAR: o que está aqui saiu só do que aparece na foto dos cartazes.
-# Vale acrescentar quais são os seis tipos de lixo, em quais comunidades a pesquisa foi feita,
-# quem orientou e a data certa (o campo "data", logo abaixo).
-titulo: Os seis principais tipos de lixo no Médio Içana
-resumo: Os alunos pesquisaram quais resíduos mais se acumulam nas comunidades e apresentaram, em português e em Baniwa, o que cada um pode fazer para evitar o acúmulo.
-data: 2026-04-01
-categoria: Pesquisa
+# Texto baseado nas publicações de Bonifácio José (26 de março e 6 de abril de 2026).
+# Vale confirmar com a escola: o ano das publicações e a grafia do nome do projeto em Baniwa.
+titulo: "Wawapaka wahipaite: vigiar e cuidar do nosso território"
+resumo: Projeto da escola, por meio da ACEP, sobre o lixo que chega da cidade às comunidades. Os alunos pesquisaram o tema, e os resultados viraram banners em português e em Baniwa para 18 comunidades.
+data: 2026-03-26
+categoria: Manejo ambiental
 capa: ../../assets/fotos/pesquisa-lixo-medio-icana.jpg
 capaAlt: Alunos seguram cartazes da pesquisa sobre o lixo no Médio Içana, escritos em português e em Baniwa
 parceiros:
   - EIBC Pamáali
   - ACEP
   - OIBI
+  - Fundo Casa
 ---
 
+*Wawapaka wahipaite*, "vigiar e cuidar do nosso território", é um projeto da Escola Pamáali, realizado por meio da ACEP, a Associação do Conselho Escolar, com apoio do Fundo Casa.
 
-O lixo que chega de fora é um problema novo para as comunidades do Içana. Embalagens, pilhas e garrafas não fazem parte do ciclo da floresta e não somem com o tempo como os resíduos que vêm da roça e da mata.
+O projeto desenvolve ações de orientação, conscientização e capacitação sobre a educação ambiental tradicional e as leis do país. O foco é o lixo que vem da cidade e acaba sujando e contaminando lagos, rios, igarapés e praias, no território e nas comunidades.
 
-Partindo dessa preocupação, os alunos da Pamáali levantaram a pergunta que deu título à pesquisa:
+## A pesquisa
+
+Os alunos partiram de uma pergunta:
 
 > Vamos conhecer seis principais lixos no Médio Içana e o que podemos fazer para evitar os acúmulos?
 >
 > *Warha wánhe seis nadzawáaka nháaha napekoitanipe ayáaha iniali ipamodzoaka liko*
 
-## Um trabalho em duas línguas
+Os resultados viraram banners em português e em Baniwa, lançados na escola em 26 de março. Eles explicam o que é lixo, quanto tempo cada material leva para se decompor, as doenças que pode causar ao ser humano e como dar o destino certo a ele.
 
-Os resultados foram organizados em cartazes escritos em português e em Baniwa. Assim, o que foi aprendido na escola pode ser lido e discutido nas comunidades, inclusive pelos mais velhos.
+## Das salas de aula para as comunidades
 
-## Da escola para a comunidade
+Os banners serão distribuídos em 18 comunidades. Em 6 de abril, na comunidade de Tucumã, depois da Santa Ceia, a escola entregou os resultados e fez uma oficina com as comunidades, por meio de suas lideranças, sobre a destinação certa do lixo.
 
-Como em toda pesquisa da Pamáali, o objetivo não termina na sala de aula: os cartazes voltam com os alunos para as comunidades, onde a conversa sobre o destino do lixo continua.
+Como resultado, o projeto contribuiu para a construção de um plano e para a organização das comunidades na coleta seletiva do lixo.
+
+## Por que isso importa
+
+O objetivo geral é preservar e conservar os recursos naturais do território, garantindo o bem viver da nova geração. É também uma contribuição da escola, por meio da ACEP, para fazer cumprir o PGTA Baniwa, o Plano de Gestão Territorial e Ambiental.

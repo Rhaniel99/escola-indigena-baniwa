@@ -5,6 +5,12 @@ import predios from '@/assets/fotos/predios-da-escola.jpg';
 import turma from '@/assets/fotos/turma-manejo-recursos.jpg';
 import cana from '@/assets/fotos/cana-de-acucar.jpg';
 import pesquisa from '@/assets/fotos/pesquisa-lixo-medio-icana.jpg';
+import ceramicaCestaria from '@/assets/fotos/curso-de-ceramica-cestaria.jpg';
+import encontroJovens from '@/assets/fotos/segundo-encontro-de-jovens.jpg';
+import palestraEncontro from '@/assets/fotos/palestra-segundo-encontro-de-jovens.jpg';
+import paisagemComunidade from '@/assets/fotos/paisagem-comunidade.jpg';
+import palestraJuvencio from '@/assets/fotos/palestra-juvencio-dzoodzo.jpg';
+import mapeamento from '@/assets/fotos/pesquisa-mapeamento-medio-içana.jpg';
 
 export const categorias = {
   alunos: 'Alunos e turmas',
@@ -62,10 +68,41 @@ export const fotos: FotoGaleria[] = [
     categoria: 'alunos',
   },
   {
+    foto: ceramicaCestaria,
+    alt: 'Alunos e professores de camiseta verde reunidos em frente a uma casa de madeira da escola, no pátio de areia',
+    legenda: 'Turma do curso de cerâmica e cestaria 2023.',
+    categoria: 'alunos',
+  },
+  {
+    foto: palestraJuvencio,
+    alt: 'Juvêncio Dzoodzo, de boné e camiseta azul, fala de pé para alunos sentados em carteiras numa sala de madeira aberta para a floresta',
+    legenda: 'Palestra do mestre e cientista ambiental Juvêncio Dzoodzo com os alunos.',
+    categoria: 'alunos',
+  },
+  {
+    foto: mapeamento,
+    alt: 'Cinco alunos seguram na floresta um grande mapa desenhado à mão do Médio Içana, com o título Mapa de Lugares',
+    legenda: 'Pesquisa de mapeamento dos lugares do Médio Içana.',
+    categoria: 'campo',
+    formato: 'grande',
+  },
+  {
     foto: predios,
     alt: 'Casas da escola, pintadas de azul e verde, no pátio de areia branca diante da floresta',
     legenda: 'As casas da escola, no pátio de areia branca.',
     categoria: 'vida',
+  },
+  {
+    foto: palestraEncontro,
+    alt: 'Salão cheio de jovens sentados ouvindo um palestrante de camisa branca, com enfeites de palha trançada no teto',
+    legenda: 'Palestra no II Encontro de Jovens Baniwa e Koripako, em 2023.',
+    categoria: 'historia',
+  },
+  {
+    foto: encontroJovens,
+    alt: 'Faixa do II Encontro de Jovens Baniwa e Koripako, de 26 a 28 de junho de 2023, enfeitada com palha trançada',
+    legenda: 'II Encontro de Jovens Baniwa e Koripako: formação política, direitos indígenas, emergência climática e associativismo.',
+    categoria: 'historia',
   },
   {
     foto: vistaDeCima,
