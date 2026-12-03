@@ -1,0 +1,47 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+
+const pesquisas = [
+  {
+    rotulo: 'Desde 2024',
+    titulo: 'Pesquisa sociolinguística',
+    texto: [
+      'A Nadzoeri tem parceria com a UnB e a USP (FEUSP), com apoio do IPHAN. A escola indicou 2 alunos e 1 professor como pesquisadores, que trabalham em 5 microrregiões.',
+      'Os objetivos são salvaguardar a língua Baniwa, registrá-la como patrimônio e produzir material didático.',
+    ],
+    parceiros: ['Nadzoeri', 'UnB', 'USP (FEUSP)', 'IPHAN'],
+  },
+  {
+    rotulo: '2025 – 2026',
+    titulo: 'Arqueologia',
+    texto: [
+      'Parceria com o Museu Paraense Emílio Goeldi, o MUSA e a UnB, com apoio do Amazônia+10. Em 2025, a escola recebeu a oficina e os pesquisadores.',
+      'Em 2026, as atividades seguiram em Assunção, em fevereiro, e em Awinhapamiana, no Ayari, em agosto.',
+    ],
+    parceiros: ['Museu Paraense Emílio Goeldi', 'MUSA', 'UnB', 'Amazônia+10'],
+  },
+];
+---
+
+<section class="px-pagina pt-[clamp(53px,8vw,96px)]">
+  <TituloSecao class="mb-[30px]">Pesquisas em parceria</TituloSecao>
+
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-[26px]">
+    {
+      pesquisas.map((p) => (
+        <article class="flex flex-col border-t-3 border-terra bg-palha-escura px-[clamp(22px,2.6vw,32px)] pt-6 pb-7">
+          <p class="mb-2 text-[12.5px] font-semibold tracking-[0.14em] text-terra uppercase">{p.rotulo}</p>
+          <h3 class="mb-3 font-serif text-[clamp(22px,2vw,28px)] leading-tight font-bold text-mata">{p.titulo}</h3>
+          {p.texto.map((t) => (
+            <p class="mb-3 text-base leading-[1.7] text-tinta-suave">{t}</p>
+          ))}
+          <ul class="mt-auto flex flex-wrap gap-2 pt-3" aria-label="Parceiros">
+            {p.parceiros.map((nome) => (
+              <li class="border border-terra/35 px-2.5 py-1 text-[13.5px] font-semibold text-tinta">{nome}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>

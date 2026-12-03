@@ -1,0 +1,53 @@
+---
+import FaixaVerde from '@/components/ui/FaixaVerde.astro';
+
+const distancias = [
+  { valor: '15–20 min', texto: 'de rabeta, para quem mora perto e vem todo dia' },
+  { valor: '½ a 1 hora', texto: 'a remo, das comunidades próximas' },
+  { valor: '2 a 3 dias', texto: 'a remo das mais distantes, que ficam alojadas na escola' },
+];
+
+const caracteristicas = ['Integral', 'Multisseriada', 'Interdisciplinar', 'Intercultural', 'Tecnológica'];
+---
+
+<FaixaVerde logo="direita">
+  <p class="rotulo mb-2.5 text-urucum-claro">O caminho até a escola</p>
+  <h2 class="mb-[clamp(24px,3vw,36px)] font-serif text-[clamp(26px,3vw,40px)] leading-[1.18] font-bold">
+    De perto ou de longe, pelo rio
+  </h2>
+
+  <dl class="grid grid-cols-1 gap-y-6 sm:grid-cols-3">
+    {
+      distancias.map((d, i) => (
+        <div class:list={['flex flex-col-reverse justify-end', i > 0 && 'sm:border-l sm:border-creme-suave/35 sm:pl-6', i < distancias.length - 1 && 'sm:pr-6']}>
+          <dt class="mt-2 text-[15px] leading-snug text-areia">{d.texto}</dt>
+          <dd class="font-serif text-[clamp(30px,3vw,42px)] leading-none font-bold text-urucum-claro">{d.valor}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="mt-[clamp(28px,3.5vw,40px)] grid grid-cols-1 gap-x-[clamp(26px,4vw,56px)] gap-y-6 border-t border-urucum/50 pt-[clamp(24px,3vw,32px)] md:grid-cols-2">
+    <div>
+      <h3 class="mb-1.5 font-serif text-[clamp(19px,1.6vw,22px)] font-bold">Cada um no seu caminho</h3>
+      <p class="max-w-[52ch] text-[15.5px] leading-[1.65] text-areia">
+        A escola não busca uniformizar os alunos: garante condições para que cada um explore suas aptidões, com
+        responsabilidade com a comunidade.
+      </p>
+    </div>
+    <div>
+      <h3 class="mb-1.5 font-serif text-[clamp(19px,1.6vw,22px)] font-bold">Aberta a outros povos</h3>
+      <p class="max-w-[52ch] text-[15.5px] leading-[1.65] text-areia">
+        A Pamáali já recebeu um aluno Desano, do rio Uaupés, uma experiência que enriqueceu a escola.
+      </p>
+    </div>
+  </div>
+
+  <ul class="mt-7 flex flex-wrap gap-2.5" aria-label="Características da escola">
+    {
+      caracteristicas.map((c) => (
+        <li class="border border-urucum/60 px-3.5 py-1.5 text-[14.5px] font-semibold text-creme">{c}</li>
+      ))
+    }
+  </ul>
+</FaixaVerde>

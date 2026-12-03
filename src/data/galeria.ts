@@ -11,11 +11,9 @@ import palestraEncontro from '@/assets/fotos/palestra-segundo-encontro-de-jovens
 import paisagemComunidade from '@/assets/fotos/paisagem-comunidade.jpg';
 import palestraJuvencio from '@/assets/fotos/palestra-juvencio-dzoodzo.jpg';
 import mapeamento from '@/assets/fotos/pesquisa-mapeamento-medio-içana.jpg';
-import palestraSociolinguistico from '@/assets/fotos/palestra-sociolinguistico.jpg';
 import camera from '@/assets/fotos/camera1.jpg';
 import liderancasTurma from '@/assets/fotos/projeto-gestao-territorial1.jpg';
-import liderancasPalestra from '@/assets/fotos/projeto-gestao-territorial2.jpg';
-import liderancasCamera from '@/assets/fotos/projeto-gestao-territorial3-camera.jpg';
+import campoNeblina from '@/assets/fotos/campo-com-neblina.jpg';
 
 export const categorias = {
   alunos: 'Alunos e turmas',
@@ -55,12 +53,6 @@ export const fotos: FotoGaleria[] = [
     formato: 'grande',
   },
   {
-    foto: vistaAerea,
-    alt: 'Vista aérea da Escola Pamáali: a clareira com as casas da escola cercada pela floresta',
-    legenda: 'A clareira da escola, cercada pela floresta do Médio Içana.',
-    categoria: 'territorio',
-  },
-  {
     foto: cana,
     alt: 'Alunos carregam uma bacia cheia de pedaços de cana-de-açúcar no pátio da escola',
     legenda: 'Cana-de-açúcar repartida no pátio da escola.',
@@ -89,13 +81,6 @@ export const fotos: FotoGaleria[] = [
     alt: 'Cinco alunos seguram na floresta um grande mapa desenhado à mão do Médio Içana, com o título Mapa de Lugares',
     legenda: 'Pesquisa de mapeamento dos lugares do Médio Içana.',
     categoria: 'campo',
-    formato: 'grande',
-  },
-  {
-    foto: predios,
-    alt: 'Casas da escola, pintadas de azul e verde, no pátio de areia branca diante da floresta',
-    legenda: 'As casas da escola, no pátio de areia branca.',
-    categoria: 'vida',
   },
   {
     foto: palestraEncontro,
@@ -110,13 +95,6 @@ export const fotos: FotoGaleria[] = [
     categoria: 'historia',
   },
   {
-    foto: palestraSociolinguistico,
-    alt: 'Moradores sentados em bancos brancos num salão comunitário coberto ouvem duas mulheres que falam à frente, perto de um púlpito',
-    legenda:
-      'Encontro do projeto de documentação e diagnóstico sociolinguístico da língua e cultura Medzeniakonai (Baniwa e Koripako), em março de 2026.',
-    categoria: 'campo',
-  },
-  {
     foto: camera,
     alt: 'Câmera de vídeo gravando um encontro: na tela aparece o salão com pessoas sentadas em cadeiras azuis',
     legenda:
@@ -127,26 +105,31 @@ export const fotos: FotoGaleria[] = [
     foto: liderancasTurma,
     alt: 'Lideranças, a maioria de camiseta verde, sentadas em carteiras azuis numa sala de madeira, com notebooks e um projetor sobre a mesa à frente',
     legenda: 'Curso de formação de lideranças Baniwa do Médio Içana II, na Pamáali, em maio de 2026.',
-    categoria: 'historia',
-    formato: 'grande',
-  },
-  {
-    foto: liderancasPalestra,
-    alt: 'Um palestrante de camiseta vinho fala ao microfone diante dos participantes, numa sala de madeira com projeção na parede',
-    legenda: 'Fala no curso de formação de lideranças, sobre direitos indígenas e gestão territorial.',
-    categoria: 'historia',
-  },
-  {
-    foto: liderancasCamera,
-    alt: 'Câmera de vídeo grava uma das falas do curso: na tela aparece o palestrante ao microfone ao lado da projeção',
-    legenda: 'Gravação do curso de formação de lideranças. Foto: E. Baniwa.',
-    categoria: 'historia',
+    categoria: 'historia'
   },
   {
     foto: vistaDeCima,
     alt: 'Vista de cima da Escola Pamáali: as casas em fila na clareira, a floresta em volta e o rio Içana no canto',
     legenda: 'A escola vista de cima, entre a floresta e o rio Içana.',
     categoria: 'territorio',
-    formato: 'largo',
+    formato: 'grande',
+  },
+  {
+    foto: campoNeblina,
+    alt: 'Manhã de neblina na escola: o campo de areia branca com a trave de futebol, casas de palha e de madeira e a floresta ao fundo',
+    legenda: 'Manhã de neblina no campo de futebol da escola.',
+    categoria: 'vida',
+  },
+  {
+    foto: predios,
+    alt: 'Casas da escola, pintadas de azul e verde, no pátio de areia branca diante da floresta',
+    legenda: 'As casas da escola, no pátio de areia branca.',
+    categoria: 'vida',
+  },
+  {
+    foto: vistaAerea,
+    alt: 'Vista aérea da Escola Pamáali: a clareira com as casas da escola cercada pela floresta',
+    legenda: 'A clareira da escola, cercada pela floresta do Médio Içana.',
+    categoria: 'territorio',
   },
 ];

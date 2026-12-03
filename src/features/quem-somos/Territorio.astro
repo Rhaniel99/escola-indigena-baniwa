@@ -1,0 +1,26 @@
+---
+const grupos = ['Dzawinai', 'Waliperedakenai'];
+---
+
+<section class="px-pagina pb-[clamp(53px,8vw,96px)]">
+  <div class="bg-terra px-[clamp(24px,4vw,56px)] py-[clamp(32px,4.5vw,56px)] text-creme">
+    <p class="rotulo mb-3.5 text-urucum-claro">Nosso território</p>
+    <h2 class="mb-5 max-w-[22ch] font-serif text-[clamp(28px,3.2vw,42px)] leading-[1.15] font-bold">
+      Onde a terra e a humanidade começaram
+    </h2>
+    <p class="mb-7 max-w-[64ch] text-[16.5px] leading-[1.75] text-creme-suave">
+      De acordo com a história viva Medzeniako, em Apui Cachoeira foi o local de criação da terra e do
+      surgimento da humanidade. Dali nasceram, junto com os demais grupos humanos, os dois grupos Medzeniako e
+      seus clãs.
+    </p>
+    <ul class="flex flex-wrap gap-3" aria-label="Os dois grupos Medzeniako">
+      {
+        grupos.map((g) => (
+          <li class="border border-urucum-claro/70 px-5 py-2.5 font-serif text-[clamp(18px,1.6vw,21px)] font-bold text-urucum-claro">
+            {g}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

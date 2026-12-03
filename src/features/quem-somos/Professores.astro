@@ -1,0 +1,50 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import ImagemSlot from '@/components/ui/ImagemSlot.astro';
+
+const formacoes = ['Normal Superior', 'Educação e Desenvolvimento Sustentável', 'Física', 'Técnico Agrícola', 'Magistério'];
+
+const papeis = [
+  { titulo: 'Em sala e no campo', texto: 'Todo o ano letivo junto dos alunos.', cor: 'border-urucum' },
+  { titulo: 'Orientadores de pesquisa', texto: 'Cada aluno escolhe seu tema.', cor: 'border-urucum' },
+  { titulo: 'No movimento indígena', texto: 'Levam os estudantes aos encontros locais e regionais.', cor: 'border-terra' },
+];
+---
+
+<section class="px-pagina pt-[clamp(53px,8vw,96px)] pb-[clamp(53px,8vw,96px)]">
+  <TituloSecao class="mb-[30px]">Quem ensina</TituloSecao>
+
+  <div class="flex flex-wrap items-start gap-x-[clamp(26px,3vw,40px)] gap-y-8">
+    <div class="relative h-[clamp(220px,26vw,340px)] min-w-0 flex-[1_1_340px]">
+      <ImagemSlot placeholder="foto: professores da escola" />
+    </div>
+
+    <div class="min-w-0 flex-[1.3_1_380px]">
+      <h3 class="mb-4 font-serif text-[clamp(26px,2.6vw,36px)] leading-[1.2] font-bold text-mata">
+        Professores Baniwa, formados para a própria escola
+      </h3>
+      <p class="mb-6 max-w-[60ch] text-base leading-[1.75] text-tinta-suave">
+        Todos fazem parte da coordenação e da administração. Acompanham os alunos o ano inteiro, em sala e no
+        campo, e nos períodos nas comunidades orientam a pesquisa de cada estudante.
+      </p>
+      <ul class="flex flex-wrap gap-2.5" aria-label="Formação dos professores">
+        {
+          formacoes.map((f) => (
+            <li class="border border-terra/35 bg-palha-escura px-3.5 py-2 text-[14.5px] font-semibold text-tinta">{f}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <ul class="mt-[clamp(32px,4vw,48px)] grid grid-cols-1 gap-x-[26px] gap-y-6 sm:grid-cols-3">
+    {
+      papeis.map((p) => (
+        <li class:list={['border-t-2 pt-3.5', p.cor]}>
+          <h3 class="mb-1 font-serif text-[clamp(18px,1.5vw,21px)] font-bold text-mata">{p.titulo}</h3>
+          <p class="text-[15.5px] leading-[1.6] text-tinta-suave">{p.texto}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

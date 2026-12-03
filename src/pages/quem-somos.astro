@@ -3,6 +3,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroPagina from '@/components/ui/HeroPagina.astro';
 import NavSecoes from '@/components/ui/NavSecoes.astro';
 import Historia from '@/features/quem-somos/Historia.astro';
+import Territorio from '@/features/quem-somos/Territorio.astro';
+import Professores from '@/features/quem-somos/Professores.astro';
 import Missao from '@/features/quem-somos/Missao.astro';
 import Proposta from '@/features/quem-somos/Proposta.astro';
 import ParceirosHistoricos from '@/features/quem-somos/ParceirosHistoricos.astro';
@@ -36,8 +38,10 @@ const secoes = [
   <div class="h-[clamp(40px,6vw,72px)]"></div>
   <NavSecoes secoes={secoes} />
   <Historia />
+  <Territorio />
   <Missao />
   <Proposta />
+  <Professores />
   <ParceirosHistoricos />
   <ChamadaProjetos />
 </BaseLayout>

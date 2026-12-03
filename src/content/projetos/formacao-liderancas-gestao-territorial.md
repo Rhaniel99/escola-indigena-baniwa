@@ -27,8 +27,6 @@ O curso faz parte do projeto de Gestão Territorial e Ambiental da OIBI, a Organ
 
 O objetivo é qualificar e capacitar as lideranças em direitos indígenas e gestão territorial, para que estejam preparadas para defender e proteger a terra e o território Medzeniako, cuidando da sua preservação e conservação.
 
-![Um palestrante de camiseta vinho fala ao microfone diante dos participantes, numa sala de madeira com projeção na parede](../../assets/fotos/projeto-gestao-territorial2.jpg)
-
 ## O que foi estudado
 
 - a Constituição Federal de 1988;
