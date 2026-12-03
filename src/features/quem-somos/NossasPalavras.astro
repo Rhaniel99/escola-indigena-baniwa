@@ -1,0 +1,109 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+import { nossasPalavras, citacao, paragrafosVisiveis } from '@/data/nossas-palavras';
+
+// "bwi" é o código ISO 639-3 do Baniwa: ajuda leitores de tela e tradutores automáticos
+const linguas = [
+  { id: 'pt', rotulo: 'Português', lang: 'pt-BR', paragrafos: nossasPalavras.pt },
+  { id: 'baniwa', rotulo: 'Baniwa', lang: 'bwi', paragrafos: nossasPalavras.baniwa },
+];
+---
+
+<div class="nossas-palavras mb-[clamp(53px,8vw,96px)]">
+  <TituloSecao class="mb-[30px]">Nas nossas palavras</TituloSecao>
+
+  <div class="flex flex-wrap gap-x-[clamp(26px,4vw,56px)] gap-y-10">
+    <!-- Coluna da esquerda: título e citação -->
+    <div class="min-w-0 flex-[1_1_260px] lg:max-w-[380px]">
+      <h3 class="font-serif text-[clamp(28px,2.8vw,38px)] leading-[1.15] font-bold text-mata">
+        Uma escola que voltou para casa
+      </h3>
+      <div class="mt-4 mb-7 flex gap-2" aria-hidden="true">
+        <span class="size-2.5 rounded-full bg-urucum"></span>
+        <span class="size-2.5 rounded-full bg-urucum"></span>
+        <span class="size-2.5 rounded-full bg-urucum"></span>
+      </div>
+      <figure>
+        <blockquote class="bg-mata px-[clamp(20px,2.4vw,30px)] py-[clamp(22px,2.6vw,32px)]">
+          <p class="font-serif text-[clamp(19px,1.6vw,22px)] leading-[1.45] text-creme italic">
+            “{citacao}”
+          </p>
+        </blockquote>
+        <figcaption class="mt-3 text-[13.5px] leading-normal text-tinta-apagada">
+          Texto da coordenação da escola, publicado no informativo Pitiro.
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Coluna da direita: texto nas duas línguas -->
+    <div class="min-w-0 flex-[2_1_420px]">
+      <div role="group" aria-label="Escolha a língua do texto" class="mb-6 flex gap-2">
+        {
+          linguas.map((l, i) => (
+            <button
+              type="button"
+              data-lingua={l.id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              lang={l.lang}
+              class="cursor-pointer rounded-full border-2 border-terra px-5 py-1.5 text-[15px] font-semibold text-terra transition-colors hover:bg-terra/10 aria-pressed:bg-terra aria-pressed:text-creme"
+            >
+              {l.rotulo}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        linguas.map((l, i) => (
+          <div data-texto={l.id} lang={l.lang} hidden={i !== 0} class="max-w-[62ch]">
+            {l.paragrafos.map((p, j) => (
+              <p
+                data-extra={j >= paragrafosVisiveis ? '' : undefined}
+                class="mb-5 text-base leading-[1.8] text-tinta-suave"
+              >
+                {p}
+              </p>
+            ))}
+          </div>
+        ))
+      }
+
+      <button
+        type="button"
+        data-expandir
+        aria-expanded="true"
+        hidden
+        class="cursor-pointer text-[15px] font-semibold text-terra transition-colors hover:text-urucum"
+      >
+        Ler o texto completo →
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.nossas-palavras').forEach((bloco) => {
+    const botoesLingua = bloco.querySelectorAll<HTMLButtonElement>('[data-lingua]');
+    const textos = bloco.querySelectorAll<HTMLElement>('[data-texto]');
+    const extras = bloco.querySelectorAll<HTMLElement>('[data-extra]');
+    const expandir = bloco.querySelector<HTMLButtonElement>('[data-expandir]')!;
+
+    botoesLingua.forEach((botao) => {
+      botao.addEventListener('click', () => {
+        botoesLingua.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+        textos.forEach((t) => (t.hidden = t.dataset.texto !== botao.dataset.lingua));
+      });
+    });
+
+    // Sem JavaScript o texto aparece inteiro; com JavaScript, só o começo,
+    // e o botão abre o resto (nas duas línguas ao mesmo tempo).
+    const mostrarTudo = (aberto: boolean) => {
+      extras.forEach((p) => (p.hidden = !aberto));
+      expandir.setAttribute('aria-expanded', String(aberto));
+      expandir.textContent = aberto ? 'Mostrar menos ↑' : 'Ler o texto completo →';
+    };
+    mostrarTudo(false);
+    expandir.hidden = false;
+    expandir.addEventListener('click', () => mostrarTudo(expandir.getAttribute('aria-expanded') !== 'true'));
+  });
+</script>

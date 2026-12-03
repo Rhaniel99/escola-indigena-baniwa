@@ -11,6 +11,11 @@ import palestraEncontro from '@/assets/fotos/palestra-segundo-encontro-de-jovens
 import paisagemComunidade from '@/assets/fotos/paisagem-comunidade.jpg';
 import palestraJuvencio from '@/assets/fotos/palestra-juvencio-dzoodzo.jpg';
 import mapeamento from '@/assets/fotos/pesquisa-mapeamento-medio-içana.jpg';
+import palestraSociolinguistico from '@/assets/fotos/palestra-sociolinguistico.jpg';
+import camera from '@/assets/fotos/camera1.jpg';
+import liderancasTurma from '@/assets/fotos/projeto-gestao-territorial1.jpg';
+import liderancasPalestra from '@/assets/fotos/projeto-gestao-territorial2.jpg';
+import liderancasCamera from '@/assets/fotos/projeto-gestao-territorial3-camera.jpg';
 
 export const categorias = {
   alunos: 'Alunos e turmas',
@@ -102,6 +107,39 @@ export const fotos: FotoGaleria[] = [
     foto: encontroJovens,
     alt: 'Faixa do II Encontro de Jovens Baniwa e Koripako, de 26 a 28 de junho de 2023, enfeitada com palha trançada',
     legenda: 'II Encontro de Jovens Baniwa e Koripako: formação política, direitos indígenas, emergência climática e associativismo.',
+    categoria: 'historia',
+  },
+  {
+    foto: palestraSociolinguistico,
+    alt: 'Moradores sentados em bancos brancos num salão comunitário coberto ouvem duas mulheres que falam à frente, perto de um púlpito',
+    legenda:
+      'Encontro do projeto de documentação e diagnóstico sociolinguístico da língua e cultura Medzeniakonai (Baniwa e Koripako), em março de 2026.',
+    categoria: 'campo',
+  },
+  {
+    foto: camera,
+    alt: 'Câmera de vídeo gravando um encontro: na tela aparece o salão com pessoas sentadas em cadeiras azuis',
+    legenda:
+      'Gravação para o diagnóstico sociolinguístico Medzeniakonai, em parceria com a FOIRN e a Nadzoeri. Foto: E. Baniwa.',
+    categoria: 'campo',
+  },
+  {
+    foto: liderancasTurma,
+    alt: 'Lideranças, a maioria de camiseta verde, sentadas em carteiras azuis numa sala de madeira, com notebooks e um projetor sobre a mesa à frente',
+    legenda: 'Curso de formação de lideranças Baniwa do Médio Içana II, na Pamáali, em maio de 2026.',
+    categoria: 'historia',
+    formato: 'grande',
+  },
+  {
+    foto: liderancasPalestra,
+    alt: 'Um palestrante de camiseta vinho fala ao microfone diante dos participantes, numa sala de madeira com projeção na parede',
+    legenda: 'Fala no curso de formação de lideranças, sobre direitos indígenas e gestão territorial.',
+    categoria: 'historia',
+  },
+  {
+    foto: liderancasCamera,
+    alt: 'Câmera de vídeo grava uma das falas do curso: na tela aparece o palestrante ao microfone ao lado da projeção',
+    legenda: 'Gravação do curso de formação de lideranças. Foto: E. Baniwa.',
     categoria: 'historia',
   },
   {

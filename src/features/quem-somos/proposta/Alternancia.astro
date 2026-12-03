@@ -1,31 +1,44 @@
 ---
 import FaixaVerde from '@/components/ui/FaixaVerde.astro';
+
+const numeros = [
+  { valor: '4', texto: 'bimestres por ano' },
+  { valor: '40–60', texto: 'dias na escola, em cada etapa' },
+  { valor: '15–25', texto: 'dias de pesquisa na comunidade' },
+];
 ---
 
 <FaixaVerde logo="direita">
   <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-start gap-x-[72px] gap-y-12">
-    <div class="max-w-[560px]">
+    <!-- Sobe o bloco da esquerda, para mais perto da margem de cima da faixa -->
+    <div class="max-w-[560px] -mt-[clamp(12px,3vw,40px)]">
       <p class="rotulo mb-[18px] text-urucum-claro">Regime de alternância</p>
       <h3 class="mb-[22px] font-serif text-[clamp(28px,3.2vw,42px)] leading-[1.18] font-bold">
         Estudar sem se afastar do território
       </h3>
-      <p class="max-w-[52ch] text-[16.5px] leading-[1.75] text-areia">
-        O ano é dividido em etapas na escola, os alunos se hospedam no período de 
-        aula, que vai de 40 a 60 dias. Intercaladas com períodos de volta às comunidades. Nesses
-        intervalos, os alunos aprofundam suas pesquisas, de 15 a 25 dias.
-      </p>
+      <dl class="grid grid-cols-1 gap-y-6 sm:grid-cols-3">
+        {
+          numeros.map((n, i) => (
+            <div class:list={['flex flex-col-reverse justify-end', i > 0 && 'sm:border-l sm:border-creme-suave/35 sm:pl-5', i < numeros.length - 1 && 'sm:pr-5']}>
+              <dt class="mt-1.5 text-[15px] leading-snug text-areia">{n.texto}</dt>
+              <dd class="font-serif text-[clamp(32px,3vw,40px)] leading-none font-bold text-urucum-claro">{n.valor}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
     <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-[22px] pt-2">
       <div class="border-t-3 border-urucum pt-4">
         <p class="mb-1 font-serif text-[clamp(23px,2.08vw,30px)] font-bold text-urucum-claro">Na escola</p>
         <p class="text-[15.5px] leading-[1.65] text-areia">
-          Aulas, pesquisa e trabalho coletivo. Cada aluno assume tarefas, como monitor ou bibliotecário.
+          Aulas, pesquisa e trabalho coletivo. A cada 15 dias, alunos assumem papéis de liderança: 
+          monitor da turma, líder em sala, coordenador de esporte e cultura.
         </p>
       </div>
       <div class="border-t-3 border-creme-suave pt-4">
         <p class="mb-1 font-serif text-[clamp(23px,2.08vw,30px)] font-bold text-creme">Na comunidade</p>
         <p class="text-[15.5px] leading-[1.65] text-areia">
-          Vida comunitária, roça, pesca e a participação no cotidiano da aldeia.
+          Pesquisa com os mais velhos, roça, pesca e vida comunitária. O que aprendem volta para a sala.
         </p>
       </div>
     </div>

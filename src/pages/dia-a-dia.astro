@@ -6,6 +6,7 @@ import Rotina from '@/features/dia-a-dia/Rotina.astro';
 import Alimentacao from '@/features/dia-a-dia/Alimentacao.astro';
 import AtividadesCampo from '@/features/dia-a-dia/AtividadesCampo.astro';
 import EspacosEscola from '@/features/dia-a-dia/EspacosEscola.astro';
+import fotoRio from '@/assets/fotos/rio-escola.jpeg';
 ---
 
 <BaseLayout
@@ -19,6 +20,9 @@ import EspacosEscola from '@/features/dia-a-dia/EspacosEscola.astro';
     destaque="no mesmo dia"
     citacao="Durante as etapas, os alunos moram na escola. A rotina se divide entre a sala de aula, o campo e o trabalho coletivo que mantém a escola viva."
     texto="Cada um tem sua parte: cozinhar, pescar, cuidar do roçado, limpar os espaços. Aprender também é saber viver junto."
+    foto={fotoRio}
+    posicao="65% 40%"
+    alt="Vista aérea do rio Içana entre a floresta, com a clareira da Escola Pamáali na margem"
     placeholder="foto de destaque: amanhecer na escola, alunos no porto ou no pátio (horizontal)"
   />
   <Rotina />

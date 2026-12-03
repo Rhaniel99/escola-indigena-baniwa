@@ -1,0 +1,28 @@
+---
+import TituloSecao from '@/components/ui/TituloSecao.astro';
+
+const resultados = [
+  { valor: '25', texto: 'turmas de Ensino Fundamental' },
+  { valor: '14', texto: 'turmas de Ensino Médio, desde 2009' },
+  { valor: '255', texto: 'jovens formados' },
+  { valor: 'Todos', texto: 'apresentaram monografia sobre os saberes Medzeniako' },
+];
+---
+
+<section class="px-pagina pt-2.5 pb-[clamp(53px,8vw,96px)]">
+  <TituloSecao class="mb-[26px]">25 anos em números</TituloSecao>
+
+  <dl class="grid grid-cols-2 gap-x-[26px] gap-y-8 lg:grid-cols-4">
+    {
+      resultados.map((r) => (
+        <div class="border-t-2 border-terra pt-4">
+          <dt class="sr-only">{r.texto}</dt>
+          <dd class="font-serif text-[clamp(34px,3.2vw,46px)] leading-none font-bold text-mata">
+            {r.valor}
+          </dd>
+          <dd class="mt-3 text-[15px] leading-snug text-tinta-suave" aria-hidden="true">{r.texto}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

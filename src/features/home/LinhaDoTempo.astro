@@ -4,24 +4,69 @@ import TituloSecao from '@/components/ui/TituloSecao.astro';
 import { linhaDoTempo } from '@/data/linha-do-tempo';
 
 const marcos = linhaDoTempo.filter((marco) => marco.resumo);
+const ultimo = marcos.length - 1;
 ---
 
+<!--
+  Celular: linha vertical, um marco embaixo do outro.
+  Tablet/computador: linha horizontal que quebra em mais de uma fileira
+  (4 por fileira no tablet, 6 no computador). Cada item desenha o seu pedaço
+  da linha; por isso não há espaço horizontal entre as colunas.
+-->
 <section class="px-pagina pt-[clamp(47px,8vw,86px)] pb-[clamp(43px,8vw,78px)]">
   <TituloSecao class="mb-[34px]">Do movimento à escola</TituloSecao>
 
-  <ol class="grid grid-cols-1 gap-[34px] sm:grid-cols-2 lg:grid-cols-4">
+  <ol class="md:grid md:grid-cols-4 md:gap-y-10 xl:grid-cols-6">
     {
-      marcos.map((marco) => (
-        <li class:list={['border-t-3 pt-4', marco.destaque ? 'border-terra' : 'border-urucum']}>
-          <p class="mb-1.5 font-serif text-[clamp(27px,2.36vw,34px)] font-bold text-mata">
-            {marco.ano}
-          </p>
-          <p class="text-[15.5px] leading-[1.6] text-tinta-suave">{marco.resumo}</p>
+      marcos.map((marco, i) => (
+        <li class="relative flex gap-4 pb-7 last:pb-0 md:block md:pr-5 md:pb-0">
+          <span
+            aria-hidden="true"
+            class:list={[
+              'absolute bg-terra',
+              'max-md:left-[17px] max-md:w-0.5',
+              i === 0 ? 'max-md:top-[18px]' : 'max-md:top-0',
+              i === ultimo ? 'max-md:h-[18px]' : 'max-md:bottom-0',
+              'md:inset-x-0 md:top-[17px] md:h-0.5',
+            ]}
+          />
+
+          <span aria-hidden="true" class="relative flex size-9 shrink-0 items-center justify-center md:justify-start">
+            {marco.principal ? (
+              <span class="flex size-9 items-center justify-center rounded-full bg-mata text-[11px] font-bold text-creme ring-3 ring-urucum">
+                {i === ultimo && String(marco.ano).slice(-2)}
+              </span>
+            ) : (
+              <span class="size-3.5 rounded-full bg-terra ring-4 ring-palha" />
+            )}
+          </span>
+
+          <div class="pt-0.5 md:pt-3">
+            <p
+              class:list={[
+                'font-serif font-bold leading-tight',
+                marco.principal
+                  ? 'text-[clamp(28px,2.6vw,36px)] text-urucum-escuro'
+                  : 'text-[clamp(24px,2.1vw,30px)] text-mata',
+              ]}
+            >
+              {marco.ano}
+            </p>
+            <p
+              class:list={[
+                'mt-1 text-[15px] leading-[1.5]',
+                marco.principal ? 'font-bold text-tinta' : 'text-tinta-suave',
+              ]}
+            >
+              {marco.resumo}
+            </p>
+          </div>
         </li>
       ))
     }
   </ol>
-  <a href={caminho('/quem-somos#historia')} class="mt-8 inline-block text-[15px] font-semibold">
+
+  <a href={caminho('/quem-somos#historia')} class="mt-10 inline-block text-[15px] font-semibold">
     Conheça a história completa →
   </a>
 </section>

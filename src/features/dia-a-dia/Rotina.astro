@@ -3,29 +3,29 @@ import TituloSecao from '@/components/ui/TituloSecao.astro';
 
 const momentos = [
   {
-    quando: 'Cedo',
-    rotulo: 'Despertar',
-    texto: 'O dia começa cedo, com banho no rio, as tarefas coletivas e o café da manhã.',
+    quando: 'Em sala',
+    rotulo: 'Estudo',
+    texto: 'Aulas principalmente em Baniwa, com português e espanhol na grade.',
   },
   {
-    quando: 'Manhã',
-    rotulo: 'Sala de aula',
-    texto: 'Português, matemática, ciências, história, geografia, espanhol, artes e educação física.',
-  },
-  {
-    quando: 'Tarde',
+    quando: 'Na roça',
     rotulo: 'Campo',
-    texto: 'Atividades tradicionais: pescar, abrir roçados, plantar e colher, fazer farinha, cestaria e cerâmica.',
+    texto: 'Plantar, colher, manejar as maniwas e fazer farinha.',
   },
   {
-    quando: 'Noite',
+    quando: 'No rio e na floresta',
+    rotulo: 'Campo',
+    texto: 'Pesca e coleta de frutas, praticando o manejo sustentável do território.',
+  },
+  {
+    quando: 'Com os sábios',
     rotulo: 'Estudo e convivência',
-    texto: 'Jantar coletivo, estudo em grupo e conversa antes de dormir.',
+    texto: 'Oficinas de cestaria, cerâmica e utensílios',
     destaque: true,
   },
 ];
 
-const funcoes = ['Monitor', 'Bibliotecário'];
+const funcoes = ['Monitor da turma', 'Líder em sala', 'Coordenador de esporte', 'Coordenador de cultura'];
 ---
 
 <section class="px-pagina pt-[clamp(53px,8vw,96px)] pb-[clamp(46px,8vw,84px)]">
@@ -47,7 +47,7 @@ const funcoes = ['Monitor', 'Bibliotecário'];
   <div class="mt-[clamp(40px,5vw,64px)] flex flex-wrap items-center gap-x-10 gap-y-5 bg-palha-escura px-[clamp(22px,3vw,36px)] py-6">
     <p class="max-w-[52ch] flex-[1_1_320px] text-base leading-[1.7] text-tinta-suave">
       <strong class="font-serif text-lg font-semibold text-mata">A escola também é dos alunos.</strong>{' '}
-      Em cada período, um estudante fica responsável pelo grupo e participa da administração da escola.
+      A cada 15 dias, os alunos assumem papéis de liderança, preparando futuros líderes, pensadores e críticos para cuidar do coletivo.
     </p>
     <ul class="flex flex-wrap gap-x-6 gap-y-3">
       {
